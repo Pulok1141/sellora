@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Workspace {
+  id                   String            @id @default(cuid())
+  name                 String
+  slug                 String            @unique
+  tagline              String            @default("Modern Social Commerce Brand")
+  currency             String            @default("BDT")
+  currencySymbol       String            @default("৳")
+  defaultShippingCents Int               @default(12000)
+  brandColor           String            @default("#14F1C9")
+  whatsappPhone        String            @default("+15550192834")
+  instagramHandle      String            @default("@lumina.atelier")
+  invoiceFooter        String            @default("Thank you for shopping with us! Track your parcel live anytime.")
+  plan                 String            @default("GROWTH")
+  monthlyOrderLimit    Int               @default(2000)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  users     User[]
+  products  Product[]
+  customers Customer[]
+  orders    Order[]
+  expenses  Expense[]
+  templates MessageTemplate[]
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         String    @default("OWNER")
+  workspaceId  String
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+}
+
+model Product {
+  id                String      @id @default(cuid())
+  workspaceId       String
+  workspace         Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name              String
+  sku               String
+  category          String      @default("Apparel")
+  variant           String      @default("Standard")
+  costCents         Int
+  priceCents        Int
+  stock             Int         @default(0)
+  lowStockThreshold Int         @default(6)
+  accentHex         String      @default("#14F1C9")
+  imageUrl          String      @default("")
+  description       String      @default("")
+  isActive          Boolean     @default(true)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  orderItems OrderItem[]
+
+  @@index([workspaceId])
+}
+
+model Customer {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name            String
+  phone           String
+  email           String?
+  address         String    @default("")
+  city            String    @default("")
+  channel         String    @default("WHATSAPP")
+  notes           String    @default("")
+  tags            String    @default("")
+  totalOrders     Int       @default(0)
+  deliveredOrders Int       @default(0)
+  returnedOrders  Int       @default(0)
+  totalSpentCents Int       @default(0)
+  riskScore       Int       @default(10)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  orders Order[]
+
+  @@index([workspaceId])
+  @@index([workspaceId, phone])
+}
+
+model Order {
+  id              String       @id @default(cuid())
+  workspaceId     String
+  workspace       Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  orderCode       String       @unique
+  customerId      String?
+  customer        Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName    String
+  customerPhone   String
+  shippingAddress String
+  channel         String       @default("WHATSAPP")
+  status          String       @default("PENDING")
+  paymentMethod   String       @default("COD")
+  paymentStatus   String       @default("UNPAID")
+  subtotalCents   Int
+  shippingCents   Int          @default(0)
+  discountCents   Int          @default(0)
+  totalCents      Int
+  costTotalCents  Int
+  profitCents     Int
+  courierName     String       @default("Express Courier")
+  trackingNumber  String       @default("")
+  sourceMessage   String?
+  notes           String       @default("")
+  stockDeducted   Boolean      @default(true)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  items  OrderItem[]
+  events OrderEvent[]
+
+  @@index([workspaceId])
+  @@index([workspaceId, status])
+  @@index([workspaceId, createdAt])
+}
+
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String?
+  product        Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName    String
+  variant        String   @default("Standard")
+  sku            String   @default("")
+  quantity       Int
+  unitPriceCents Int
+  unitCostCents  Int
+  lineTotalCents Int
+}
+
+model OrderEvent {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      String
+  title       String
+  description String
+  createdAt   DateTime @default(now())
+
+  @@index([orderId])
+}
+
+model Expense {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  title       String
+  category    String    @default("ADS")
+  amountCents Int
+  date        DateTime  @default(now())
+  notes       String    @default("")
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId])
+}
+
+model MessageTemplate {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name        String
+  category    String    @default("CONFIRMATION")
+  body        String
+  usageCount  Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([workspaceId])
+}

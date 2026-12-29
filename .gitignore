@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Local Database & Env
+prisma/dev.db-journal
+.env
+.env*.local
+
+# Debug
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
