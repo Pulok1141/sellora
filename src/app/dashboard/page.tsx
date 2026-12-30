@@ -150,8 +150,8 @@ export default function DashboardPage() {
       {/* Royal Velvet Executive Banner */}
       <SpotlightCard
         hoverLift={false}
-        className="border-white/15 bg-gradient-to-r from-[#1C0C2E]/90 via-[#0E0618]/95 to-[#33081B]/85 p-5 sm:p-6"
-        glowColor="rgba(192, 132, 252, 0.24)"
+        className="border-white/15 bg-gradient-to-r from-[#170E24]/95 via-[#0E0A14]/95 to-[#250A15]/90 p-5 sm:p-6"
+        glowColor="rgba(183, 132, 247, 0.18)"
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
@@ -204,7 +204,7 @@ export default function DashboardPage() {
                     <motion.span
                       layoutId="dashRangePill"
                       transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#BE123C] shadow-jade-glow"
+                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#6B21A8] to-[#881337] shadow-jade-glow"
                     />
                   )}
                   <span className="relative z-10">{d}D</span>
@@ -225,10 +225,10 @@ export default function DashboardPage() {
       {/* Top 4 Animated KPI Spotlight Cards */}
       <StaggerContainer className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(20, 241, 201, 0.22)" className="p-5">
+          <SpotlightCard glowColor="rgba(183, 132, 247, 0.16)" className="p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">True Net Profit</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-jade/15 font-mono text-base font-bold text-jade">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-jade/15 font-mono text-base font-bold text-jade border border-jade/25">
                 {sym}
               </div>
             </div>
@@ -243,10 +243,10 @@ export default function DashboardPage() {
         </StaggerItem>
 
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(56, 189, 248, 0.22)" className="p-5">
+          <SpotlightCard glowColor="rgba(255, 255, 255, 0.12)" className="p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">Gross Revenue</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-ink border border-white/15">
                 <TrendingUp className="h-4 w-4" />
               </div>
             </div>
@@ -254,17 +254,17 @@ export default function DashboardPage() {
               <AnimatedNumber value={Math.round(k.grossRevenueCents / 100)} prefix={sym} />
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px]">
-              <span className="text-cyan-400 font-semibold">{k.totalOrders} orders ({range}D)</span>
+              <span className="text-ink font-semibold">{k.totalOrders} orders ({range}D)</span>
               <span className="font-mono text-muted">AOV {formatMoney(k.averageOrderValueCents, sym)}</span>
             </div>
           </SpotlightCard>
         </StaggerItem>
 
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(255, 184, 77, 0.22)" className="p-5">
+          <SpotlightCard glowColor="rgba(183, 132, 247, 0.14)" className="p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">Active Fulfillment</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amberlux/15 text-amberlux">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-jade/15 text-jade border border-jade/25">
                 <ShoppingBag className="h-4 w-4" />
               </div>
             </div>
@@ -272,10 +272,10 @@ export default function DashboardPage() {
               <AnimatedNumber value={k.activeOrdersCount} />
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px]">
-              <span className="text-amberlux font-semibold">
+              <span className="text-jade font-semibold">
                 {data.statusCounts.PENDING || 0} pending review
               </span>
-              <Link href="/dashboard/orders" className="text-muted hover:text-jade flex items-center gap-0.5">
+              <Link href="/dashboard/orders" className="text-muted hover:text-ink flex items-center gap-0.5">
                 Pipeline <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>
@@ -283,10 +283,10 @@ export default function DashboardPage() {
         </StaggerItem>
 
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(255, 107, 74, 0.22)" className="p-5">
+          <SpotlightCard glowColor="rgba(155, 28, 58, 0.18)" className="p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">Delivery & COD Shield</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-coral/15 text-coral">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-coral/20 text-coral-400 border border-coral/30">
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
@@ -294,8 +294,8 @@ export default function DashboardPage() {
               <AnimatedNumber value={k.deliverySuccessRate} suffix="%" />
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px]">
-              <span className="text-emerald-400 font-semibold">{k.repeatRate}% repeat buyers</span>
-              <span className="font-mono text-coral">{k.highRiskCustomersCount} COD watch</span>
+              <span className="text-jade font-semibold">{k.repeatRate}% repeat buyers</span>
+              <span className="font-mono text-coral-400">{k.highRiskCustomersCount} COD watch</span>
             </div>
           </SpotlightCard>
         </StaggerItem>
@@ -328,12 +328,12 @@ export default function DashboardPage() {
               <AreaChart data={data.chartSeries} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#C084FC" stopOpacity={0.48} />
-                    <stop offset="100%" stopColor="#C084FC" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor="#B784F7" stopOpacity={0.38} />
+                    <stop offset="100%" stopColor="#B784F7" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="profGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#E11D48" stopOpacity={0.44} />
-                    <stop offset="100%" stopColor="#E11D48" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor="#9B1C3A" stopOpacity={0.42} />
+                    <stop offset="100%" stopColor="#9B1C3A" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
@@ -351,11 +351,11 @@ export default function DashboardPage() {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "rgba(11, 20, 29, 0.94)",
-                    border: "1px solid rgba(20, 241, 201, 0.3)",
+                    backgroundColor: "rgba(18, 14, 24, 0.96)",
+                    border: "1px solid rgba(183, 132, 247, 0.3)",
                     borderRadius: "14px",
                     fontSize: "12px",
-                    color: "#F0F7F8",
+                    color: "#FCFAFF",
                   }}
                   formatter={(value: number, name: string) => [
                     `${sym}${value}`,
@@ -365,14 +365,14 @@ export default function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#C084FC"
+                  stroke="#B784F7"
                   strokeWidth={2.5}
                   fill="url(#revGrad)"
                 />
                 <Area
                   type="monotone"
                   dataKey="profit"
-                  stroke="#E11D48"
+                  stroke="#B91C4A"
                   strokeWidth={2.5}
                   fill="url(#profGrad)"
                 />

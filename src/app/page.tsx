@@ -768,7 +768,7 @@ export default function LandingPage() {
                   <motion.span
                     layoutId="billingPill"
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-[#9333EA] to-[#BE123C]"
+                    className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-[#6B21A8] to-[#881337]"
                   />
                 )}
                 <span className="relative z-10">

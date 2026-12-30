@@ -2,153 +2,153 @@
 @tailwind components;
 @tailwind utilities;
 
-/* DEFAULT SIGNATURE THEME: Imperial Velvet (Royal Purple · Obsidian Black · Deep Maroon · Pure White) */
+/* DEFAULT SIGNATURE THEME: Imperial Velvet (Classy Royal Purple · Obsidian Black · True Deep Maroon · Pure White) */
 :root,
 .dark,
 [data-palette="imperial"] {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --canvas: 7 4 12;
-  --surface: 18 10 28;
-  --surface-elevated: 30 16 44;
-  --ink: 255 253 255;
-  --muted: 188 170 209;
-  --brand-primary: 192 132 252;
-  --brand-primary-light: 233 213 255;
-  --brand-primary-dark: 147 51 234;
-  --brand-maroon: 225 29 72;
-  --brand-maroon-light: 251 113 133;
-  --brand-maroon-dark: 136 19 55;
+  --canvas: 9 7 12;
+  --surface: 18 14 24;
+  --surface-elevated: 28 21 38;
+  --ink: 252 250 255;
+  --muted: 174 162 192;
+  --brand-primary: 183 132 247;
+  --brand-primary-light: 221 198 254;
+  --brand-primary-dark: 126 34 206;
+  --brand-maroon: 168 32 67;
+  --brand-maroon-light: 209 73 107;
+  --brand-maroon-dark: 112 16 42;
   --brand-highlight: 255 255 255;
-  --border-subtle: rgba(216, 180, 254, 0.16);
-  --border-glow: rgba(168, 85, 247, 0.48);
-  --glass-bg: rgba(18, 10, 28, 0.76);
-  --glass-strong: rgba(22, 11, 34, 0.94);
-  --spotlight-color: rgba(192, 132, 252, 0.2);
-  --accent-1: #c084fc;
-  --accent-2: #9f1239;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(168, 85, 247, 0.42);
+  --glass-bg: rgba(18, 14, 24, 0.84);
+  --glass-strong: rgba(20, 14, 28, 0.96);
+  --spotlight-color: rgba(183, 132, 247, 0.14);
+  --accent-1: #b784f7;
+  --accent-2: #9b1c3a;
   --accent-3: #ffffff;
-  --accent-gold: #f43f5e;
-  --orb-1: rgba(147, 51, 234, 0.3);
-  --orb-2: rgba(159, 18, 57, 0.28);
-  --orb-3: rgba(255, 255, 255, 0.08);
+  --accent-gold: #e9d5ff;
+  --orb-1: rgba(126, 34, 206, 0.2);
+  --orb-2: rgba(136, 19, 55, 0.22);
+  --orb-3: rgba(255, 255, 255, 0.045);
   --btn-text: #ffffff;
 }
 
-/* Crimson Noir (Deep Maroon · Pitch Black · Violet · Crisp White) */
+/* Crimson Noir (True Velvet Maroon · Pitch Black · Soft Violet · Crisp White) */
 [data-palette="crimson"] {
-  --canvas: 8 3 6;
-  --surface: 24 8 16;
-  --surface-elevated: 38 12 24;
-  --ink: 255 250 252;
-  --muted: 204 166 180;
-  --brand-primary: 244 63 94;
-  --brand-primary-light: 253 164 175;
-  --brand-primary-dark: 159 18 57;
-  --brand-maroon: 192 132 252;
+  --canvas: 9 5 7;
+  --surface: 22 11 16;
+  --surface-elevated: 34 16 24;
+  --ink: 255 251 252;
+  --muted: 196 168 178;
+  --brand-primary: 190 36 74;
+  --brand-primary-light: 232 104 134;
+  --brand-primary-dark: 122 18 45;
+  --brand-maroon: 168 85 247;
   --brand-maroon-light: 216 180 254;
-  --brand-maroon-dark: 126 34 206;
+  --brand-maroon-dark: 107 33 168;
   --brand-highlight: 255 255 255;
-  --border-subtle: rgba(244, 63, 94, 0.2);
-  --border-glow: rgba(190, 18, 60, 0.52);
-  --glass-bg: rgba(24, 8, 16, 0.78);
-  --glass-strong: rgba(30, 10, 20, 0.94);
-  --spotlight-color: rgba(225, 29, 72, 0.22);
-  --accent-1: #e11d48;
-  --accent-2: #9333ea;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-glow: rgba(168, 32, 67, 0.45);
+  --glass-bg: rgba(22, 11, 16, 0.85);
+  --glass-strong: rgba(26, 12, 18, 0.96);
+  --spotlight-color: rgba(190, 36, 74, 0.16);
+  --accent-1: #be244a;
+  --accent-2: #7e22ce;
   --accent-3: #ffffff;
-  --accent-gold: #c084fc;
-  --orb-1: rgba(159, 18, 57, 0.34);
-  --orb-2: rgba(126, 34, 206, 0.26);
-  --orb-3: rgba(255, 255, 255, 0.08);
+  --accent-gold: #f5d0fe;
+  --orb-1: rgba(136, 19, 55, 0.26);
+  --orb-2: rgba(107, 33, 168, 0.18);
+  --orb-3: rgba(255, 255, 255, 0.05);
   --btn-text: #ffffff;
 }
 
-/* Royal Porcelain (Crisp White Light Mode · Royal Purple · Velvet Maroon · Black Ink) */
+/* Royal Porcelain (Clean White Light Mode · Royal Purple · Deep Maroon · Obsidian Ink) */
 [data-palette="porcelain"] {
-  --canvas: 250 247 252;
+  --canvas: 250 248 252;
   --surface: 255 255 255;
-  --surface-elevated: 243 236 249;
-  --ink: 18 10 26;
-  --muted: 96 76 112;
-  --brand-primary: 126 34 206;
-  --brand-primary-light: 168 85 247;
+  --surface-elevated: 243 238 248;
+  --ink: 18 12 24;
+  --muted: 98 84 114;
+  --brand-primary: 107 33 168;
+  --brand-primary-light: 147 51 234;
   --brand-primary-dark: 88 28 135;
-  --brand-maroon: 159 18 57;
-  --brand-maroon-light: 225 29 72;
-  --brand-maroon-dark: 136 19 55;
-  --brand-highlight: 18 10 26;
-  --border-subtle: rgba(126, 34, 206, 0.14);
-  --border-glow: rgba(159, 18, 57, 0.36);
-  --glass-bg: rgba(255, 255, 255, 0.86);
-  --glass-strong: rgba(255, 255, 255, 0.96);
-  --spotlight-color: rgba(147, 51, 234, 0.14);
-  --accent-1: #7e22ce;
-  --accent-2: #9f1239;
-  --accent-3: #120a1a;
-  --accent-gold: #be123c;
-  --orb-1: rgba(147, 51, 234, 0.14);
-  --orb-2: rgba(159, 18, 57, 0.12);
-  --orb-3: rgba(192, 132, 252, 0.12);
+  --brand-maroon: 136 19 55;
+  --brand-maroon-light: 176 34 74;
+  --brand-maroon-dark: 102 14 40;
+  --brand-highlight: 18 12 24;
+  --border-subtle: rgba(18, 12, 24, 0.09);
+  --border-glow: rgba(107, 33, 168, 0.28);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-strong: rgba(255, 255, 255, 0.97);
+  --spotlight-color: rgba(126, 34, 206, 0.1);
+  --accent-1: #6b21a8;
+  --accent-2: #881337;
+  --accent-3: #120c18;
+  --accent-gold: #9b1c3a;
+  --orb-1: rgba(126, 34, 206, 0.1);
+  --orb-2: rgba(136, 19, 55, 0.09);
+  --orb-3: rgba(192, 132, 252, 0.08);
   --btn-text: #ffffff;
 }
 
-/* Aurora Jade (Obsidian · Bioluminescent Jade · Solar Coral) */
+/* Aurora Obsidian (Classic Jade · Obsidian · Warm Coral) */
 [data-palette="aurora"] {
-  --canvas: 5 10 14;
-  --surface: 11 20 29;
-  --surface-elevated: 16 29 42;
-  --ink: 240 247 248;
-  --muted: 138 160 176;
-  --brand-primary: 20 241 201;
-  --brand-primary-light: 94 247 220;
-  --brand-primary-dark: 10 196 162;
-  --brand-maroon: 255 107 74;
-  --brand-maroon-light: 255 140 112;
-  --brand-maroon-dark: 224 72 42;
-  --brand-highlight: 255 184 77;
-  --border-subtle: rgba(148, 226, 213, 0.14);
-  --border-glow: rgba(20, 241, 201, 0.4);
-  --glass-bg: rgba(11, 20, 29, 0.72);
-  --glass-strong: rgba(13, 24, 35, 0.92);
-  --spotlight-color: rgba(20, 241, 201, 0.16);
-  --accent-1: #14f1c9;
-  --accent-2: #06b6d4;
-  --accent-3: #ff6b4a;
-  --accent-gold: #ffb84d;
-  --orb-1: rgba(20, 241, 201, 0.22);
-  --orb-2: rgba(255, 107, 74, 0.18);
-  --orb-3: rgba(192, 132, 252, 0.16);
+  --canvas: 7 11 15;
+  --surface: 14 21 29;
+  --surface-elevated: 20 31 43;
+  --ink: 242 248 249;
+  --muted: 144 164 180;
+  --brand-primary: 20 216 184;
+  --brand-primary-light: 94 234 212;
+  --brand-primary-dark: 13 148 136;
+  --brand-maroon: 234 88 64;
+  --brand-maroon-light: 251 124 98;
+  --brand-maroon-dark: 194 65 44;
+  --brand-highlight: 245 184 82;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-glow: rgba(20, 216, 184, 0.34);
+  --glass-bg: rgba(14, 21, 29, 0.82);
+  --glass-strong: rgba(15, 24, 34, 0.95);
+  --spotlight-color: rgba(20, 216, 184, 0.13);
+  --accent-1: #14d8b8;
+  --accent-2: #0891b2;
+  --accent-3: #ea5840;
+  --accent-gold: #f5b852;
+  --orb-1: rgba(20, 216, 184, 0.16);
+  --orb-2: rgba(234, 88, 64, 0.14);
+  --orb-3: rgba(168, 85, 247, 0.1);
   --btn-text: #041014;
 }
 
-/* Midnight Sapphire (Sapphire Black · Electric Azure · Royal Purple) */
+/* Midnight Sapphire (Deep Navy · Refined Sky · Amethyst · White) */
 [data-palette="cobalt"] {
-  --canvas: 4 10 24;
-  --surface: 9 20 42;
-  --surface-elevated: 14 31 64;
-  --ink: 245 249 255;
-  --muted: 148 172 208;
-  --brand-primary: 56 189 248;
-  --brand-primary-light: 125 211 252;
-  --brand-primary-dark: 2 132 199;
+  --canvas: 6 11 22;
+  --surface: 13 22 40;
+  --surface-elevated: 20 33 58;
+  --ink: 245 248 255;
+  --muted: 150 170 202;
+  --brand-primary: 96 165 250;
+  --brand-primary-light: 147 197 253;
+  --brand-primary-dark: 37 99 235;
   --brand-maroon: 168 85 247;
   --brand-maroon-light: 192 132 252;
   --brand-maroon-dark: 126 34 206;
   --brand-highlight: 255 255 255;
-  --border-subtle: rgba(56, 189, 248, 0.16);
-  --border-glow: rgba(168, 85, 247, 0.44);
-  --glass-bg: rgba(9, 20, 42, 0.75);
-  --glass-strong: rgba(12, 27, 56, 0.94);
-  --spotlight-color: rgba(56, 189, 248, 0.19);
-  --accent-1: #38bdf8;
-  --accent-2: #818cf8;
-  --accent-3: #c084fc;
-  --accent-gold: #ffffff;
-  --orb-1: rgba(56, 189, 248, 0.24);
-  --orb-2: rgba(147, 51, 234, 0.24);
-  --orb-3: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(96, 165, 250, 0.36);
+  --glass-bg: rgba(13, 22, 40, 0.84);
+  --glass-strong: rgba(14, 24, 46, 0.95);
+  --spotlight-color: rgba(96, 165, 250, 0.14);
+  --accent-1: #60a5fa;
+  --accent-2: #7e22ce;
+  --accent-3: #ffffff;
+  --accent-gold: #dbeafe;
+  --orb-1: rgba(59, 130, 246, 0.18);
+  --orb-2: rgba(126, 34, 206, 0.18);
+  --orb-3: rgba(255, 255, 255, 0.05);
   --btn-text: #ffffff;
 }
 
@@ -186,35 +186,42 @@ body {
 }
 
 .aurora-grid {
-  background-size: 48px 48px;
-  background-image: linear-gradient(to right, rgba(192, 132, 252, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(190, 18, 60, 0.05) 1px, transparent 1px);
+  background-size: 52px 52px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 132, 247, 0.035) 1px, transparent 1px);
 }
 
 .text-gradient-aurora {
-  background: linear-gradient(115deg, #ffffff 0%, var(--accent-1) 42%, var(--accent-gold) 78%, var(--accent-2) 100%);
+  background: linear-gradient(115deg, #ffffff 0%, #e9d5ff 36%, var(--accent-1) 68%, #d1496b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 [data-palette="porcelain"] .text-gradient-aurora {
-  background: linear-gradient(115deg, #120a1a 0%, #7e22ce 45%, #9f1239 85%, #be123c 100%);
+  background: linear-gradient(115deg, #120c18 0%, #6b21a8 48%, #881337 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-jade {
-  background: linear-gradient(120deg, var(--accent-1) 0%, var(--accent-gold) 100%);
+  background: linear-gradient(120deg, #ffffff 0%, var(--accent-1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-palette="porcelain"] .text-gradient-jade {
+  background: linear-gradient(120deg, #6b21a8 0%, #881337 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .btn-aurora {
-  background: linear-gradient(120deg, #9333ea 0%, #a855f7 38%, #9f1239 78%, #e11d48 100%);
-  background-size: 220% 220%;
+  background: linear-gradient(135deg, #6b21a8 0%, #8b2fc9 48%, #881337 100%);
+  background-size: 200% 200%;
   background-position: 0% 50%;
   color: #ffffff;
   font-weight: 700;
@@ -223,18 +230,18 @@ body {
 }
 
 [data-palette="aurora"] .btn-aurora {
-  background: linear-gradient(120deg, #14f1c9 0%, #06b6d4 52%, #ffb84d 100%);
+  background: linear-gradient(120deg, #14d8b8 0%, #0891b2 52%, #f5b852 100%);
   color: #041014;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .btn-aurora:hover {
   background-position: 100% 50%;
-  box-shadow: 0 14px 40px -10px var(--border-glow);
+  box-shadow: 0 12px 34px -10px var(--border-glow);
 }
 
 .btn-coral {
-  background: linear-gradient(120deg, #881337 0%, #be123c 55%, #9333ea 100%);
+  background: linear-gradient(135deg, #70102a 0%, #9b1c3a 58%, #6b21a8 100%);
   color: #ffffff;
   font-weight: 700;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -242,7 +249,7 @@ body {
 }
 
 .btn-coral:hover {
-  box-shadow: 0 14px 36px -10px rgba(190, 18, 60, 0.6);
+  box-shadow: 0 12px 32px -10px rgba(155, 28, 58, 0.55);
 }
 
 .tabular-nums {
@@ -279,7 +286,6 @@ body {
   animation: float-slow 5.5s ease-in-out infinite;
 }
 
-/* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -290,7 +296,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(192, 132, 252, 0.28);
+  background: rgba(183, 132, 247, 0.25);
   border-radius: 999px;
 }
 

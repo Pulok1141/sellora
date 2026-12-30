@@ -27,7 +27,7 @@ export function BrandLogo({
           className="pointer-events-none absolute -inset-[2px] rounded-xl opacity-55"
           style={{
             background:
-              "conic-gradient(from 0deg, transparent 0deg, rgba(192,132,252,0.8) 90deg, rgba(255,255,255,0.9) 140deg, rgba(190,18,60,0.85) 210deg, transparent 360deg)",
+              "conic-gradient(from 0deg, transparent 0deg, rgba(183,132,247,0.85) 90deg, rgba(255,255,255,0.92) 140deg, rgba(155,28,58,0.9) 210deg, transparent 360deg)",
           }}
         />
         <div className="absolute inset-[1.5px] rounded-[10px] bg-[#0B0514]" />
@@ -51,8 +51,8 @@ export function BrandLogo({
               gradientUnits="userSpaceOnUse"
             >
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="48%" stopColor="#C084FC" />
-              <stop offset="100%" stopColor="#E11D48" />
+              <stop offset="50%" stopColor="#B784F7" />
+              <stop offset="100%" stopColor="#9B1C3A" />
             </linearGradient>
           </defs>
           <motion.path
@@ -85,7 +85,7 @@ export function BrandLogo({
             <span className="font-display text-lg font-bold tracking-tight text-ink">
               Nuvio
             </span>
-            <span className="rounded-md bg-gradient-to-r from-[#9333EA] to-[#9F1239] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white border border-white/20 shadow-sm">
+            <span className="rounded-md bg-gradient-to-r from-[#6B21A8] to-[#881337] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white border border-white/20 shadow-sm">
               OS
             </span>
           </div>

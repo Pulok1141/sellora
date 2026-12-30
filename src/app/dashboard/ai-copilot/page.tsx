@@ -402,7 +402,7 @@ export default function AiCopilotPage() {
                 <motion.span
                   layoutId="aiStudioTab"
                   transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                  className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-[#9333EA] via-[#A855F7] to-[#BE123C] shadow-jade-glow"
+                  className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-[#6B21A8] via-[#7E22CE] to-[#881337] shadow-jade-glow"
                 />
               )}
               <Icon className="relative z-10 h-4 w-4" />
@@ -434,7 +434,7 @@ export default function AiCopilotPage() {
                       className={cn(
                         "max-w-3xl rounded-2xl px-4 py-3 text-sm leading-relaxed",
                         msg.role === "user"
-                          ? "bg-gradient-to-br from-[#9333EA] to-[#BE123C] text-white font-semibold rounded-br-sm"
+                          ? "bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white font-semibold rounded-br-sm"
                           : "glass-panel border-white/10 text-ink rounded-bl-sm"
                       )}
                     >
@@ -588,8 +588,8 @@ export default function AiCopilotPage() {
                         />
                         <defs>
                           <linearGradient id="healthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#C084FC" />
-                            <stop offset="100%" stopColor="#E11D48" />
+                            <stop offset="0%" stopColor="#B784F7" />
+                            <stop offset="100%" stopColor="#9B1C3A" />
                           </linearGradient>
                         </defs>
                       </svg>

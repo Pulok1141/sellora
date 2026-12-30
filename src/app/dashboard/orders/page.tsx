@@ -277,7 +277,7 @@ export default function OrdersPage() {
                     <motion.span
                       layoutId="orderViewPill"
                       transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#BE123C]"
+                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#6B21A8] to-[#881337]"
                     />
                   )}
                   <Icon className="relative z-10 h-3.5 w-3.5" />

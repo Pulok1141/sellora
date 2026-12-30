@@ -244,7 +244,7 @@ export default function AnalyticsPage() {
                     color: "#F0F7F8",
                   }}
                 />
-                <Bar dataKey="amount" fill="#BE123C" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="amount" fill="#9B1C3A" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -209,7 +209,7 @@ export function FloatingAiDock() {
                     className={cn(
                       "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed",
                       msg.role === "user"
-                        ? "bg-gradient-to-br from-[#9333EA] to-[#BE123C] text-white font-semibold rounded-br-sm"
+                        ? "bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white font-semibold rounded-br-sm"
                         : "glass-panel text-ink rounded-bl-sm border-white/10"
                     )}
                   >

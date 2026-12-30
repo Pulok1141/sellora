@@ -81,7 +81,7 @@ export function RoyalMotionShowcase() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <SpotlightCard
         hoverLift={false}
-        className="overflow-hidden border-white/15 bg-gradient-to-br from-[#12081D]/90 via-[#08040E]/95 to-[#240714]/90 p-6 sm:p-10"
+        className="overflow-hidden border-white/15 bg-gradient-to-br from-[#140B1F]/95 via-[#09070C]/95 to-[#220813]/90 p-6 sm:p-10"
         glowColor="rgba(192, 132, 252, 0.24)"
       >
         <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -112,7 +112,7 @@ export function RoyalMotionShowcase() {
                 whileHover={{ scale: 1.07 }}
                 className="relative z-20 flex h-28 w-28 sm:h-32 sm:w-32 flex-col items-center justify-center rounded-3xl border border-white/30 bg-gradient-to-br from-[#1B0D2B] via-[#0B0512] to-[#32081A] shadow-[0_0_55px_-8px_rgba(168,85,247,0.65)] text-center p-3"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A855F7] to-[#BE123C] text-white shadow-lg">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7E22CE] to-[#881337] text-white shadow-lg">
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <span className="mt-2 font-display text-xs font-bold text-white">
@@ -153,7 +153,7 @@ export function RoyalMotionShowcase() {
                     className={cn(
                       "absolute z-30 flex flex-col items-center gap-1 rounded-2xl border px-3 py-2 backdrop-blur-xl transition-all cursor-pointer",
                       isSelected
-                        ? "border-white bg-gradient-to-br from-[#9333EA] to-[#9F1239] text-white scale-110 shadow-[0_0_30px_-4px_rgba(192,132,252,0.85)]"
+                        ? "border-white bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white scale-110 shadow-[0_0_28px_-4px_rgba(183,132,247,0.75)]"
                         : "border-white/15 bg-[#120A1C]/90 text-purple-100 hover:border-purple-400/60"
                     )}
                   >
@@ -195,7 +195,7 @@ export function RoyalMotionShowcase() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#BE123C] text-white shadow-lg">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white shadow-lg">
                       <ActiveIcon className="h-5 w-5" />
                     </div>
                     <div>

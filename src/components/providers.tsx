@@ -16,9 +16,9 @@ export const PALETTES: Array<{
   {
     id: "imperial",
     name: "Imperial Velvet",
-    subtitle: "Purple · Black · Maroon · White",
+    subtitle: "Royal Purple · Black · Maroon · White",
     mode: "dark",
-    swatches: ["#A855F7", "#07040C", "#9F1239", "#FFFFFF"],
+    swatches: ["#8B2FC9", "#09070C", "#881337", "#FFFFFF"],
   },
   {
     id: "crimson",
