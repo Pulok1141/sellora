@@ -1,5 +1,9 @@
 # Sellora — AI Social-Commerce Operating System
 
+**Live Production App:** https://sellora-os.vercel.app  
+**Live Mini-Storefront:** https://sellora-os.vercel.app/s/mahmudul-hasan-pulok  
+**Live Parcel Tracker:** https://sellora-os.vercel.app/track/NV-1049
+
 Built and owned by **Mahmudul Hasan Pulok**, **Sellora** is an all-in-one, full-stack B2B SaaS platform designed for **WhatsApp, Instagram, Facebook Messenger, and TikTok** sellers—combining an airy **Sky-Blue Light Mode & Royal Dark Mode** motion-first UI with a **6-in-1 Autonomous Commerce AI Engine ("Sellora Neural Core")**.
 
 ## Key Features
