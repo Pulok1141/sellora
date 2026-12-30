@@ -49,7 +49,7 @@ export function FloatingAiDock() {
       id: "welcome",
       role: "assistant",
       content:
-        "I am **Mahmudul Hasan Pulok AI** — connected live to your orders, inventory, CRM risk shield, expenses, and ROAS. Ask me anything or execute 1-click store actions below!",
+        "I am **Sellora Neural Core AI** — connected live to your orders, inventory, CRM risk shield, expenses, and ROAS. Ask me anything or execute 1-click store actions below!",
       engine: "nuvio-neural-core",
       followUps: QUICK_PROMPTS,
     },
@@ -166,7 +166,7 @@ export function FloatingAiDock() {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-display text-sm font-bold text-ink">
-                      Pulok Neural Core
+                      Sellora Neural Core
                     </span>
                     <span className="rounded-full bg-jade/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-jade border border-jade/30">
                       LIVE DB
@@ -331,7 +331,7 @@ export function FloatingAiDock() {
         <div className="text-left pr-1">
           <div className="flex items-center gap-1 text-xs font-bold text-ink">
             <Sparkles className="h-3.5 w-3.5 text-jade" />
-            <span>Pulok AI</span>
+            <span>Sellora AI</span>
           </div>
           <div className="text-[10px] font-mono text-muted">Alt+A</div>
         </div>

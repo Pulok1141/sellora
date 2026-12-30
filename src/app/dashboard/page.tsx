@@ -161,7 +161,7 @@ export default function DashboardPage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-jade/25 bg-surface/80 px-3 py-1">
               <span className="inline-flex h-2 w-2 rounded-full bg-jade animate-pulse" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
-                Live Operations Pulse · Personal Edition
+                Sellora Live Pulse · Executive Edition
               </span>
             </div>
             <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl tracking-tight">

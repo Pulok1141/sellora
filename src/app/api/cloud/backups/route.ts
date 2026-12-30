@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     return new NextResponse(backup.snapshot, {
       headers: {
         "Content-Type": "application/json",
-        "Content-Disposition": `attachment; filename="mahmudul-hasan-pulok-cloud-backup-${backup.id}.json"`,
+        "Content-Disposition": `attachment; filename="sellora-cloud-backup-${backup.id}.json"`,
       },
     });
   }

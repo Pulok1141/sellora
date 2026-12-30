@@ -32,7 +32,7 @@ export async function POST(request: Request) {
         ok: true,
         provider,
         latencyMs: Math.max(1, Math.round(performance.now() - t0)),
-        message: "Mahmudul Hasan Pulok Built-In Free Cloud Vault & Prisma Database connected and verified.",
+        message: "Sellora Built-In Free Cloud Vault & Prisma Database connected and verified.",
       });
     }
 

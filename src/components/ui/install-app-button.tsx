@@ -57,7 +57,7 @@ export function InstallAppButton({
       setInstalled(true);
       setDeferredPrompt(null);
       setModalOpen(false);
-      toast.success("Mahmudul Hasan Pulok OS installed successfully on your device!");
+      toast.success("Sellora installed successfully on your device!");
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
@@ -71,7 +71,7 @@ export function InstallAppButton({
 
   const handleInstallClick = async () => {
     if (installed) {
-      toast.success("Mahmudul Hasan Pulok OS is already installed as an app!");
+      toast.success("Sellora is already installed as an app!");
       return;
     }
 
@@ -81,7 +81,7 @@ export function InstallAppButton({
         const choice = await deferredPrompt.userChoice;
         if (choice.outcome === "accepted") {
           setInstalled(true);
-          toast.success("Installing Mahmudul Hasan Pulok OS on your device...");
+          toast.success("Installing Sellora on your device...");
         } else {
           toast.info("Install dismissed — click Install App anytime.");
         }
@@ -123,7 +123,7 @@ export function InstallAppButton({
         ) : (
           <>
             <Download className="h-3.5 w-3.5 shrink-0" />
-            <span>{variant === "compact" ? "Install App" : "Install Pulok OS App"}</span>
+            <span>{variant === "compact" ? "Install App" : "Install Sellora App"}</span>
             {deferredPrompt && (
               <span className="h-2 w-2 rounded-full bg-jade animate-pulse" />
             )}
@@ -155,12 +155,12 @@ export function InstallAppButton({
                     <div className="flex items-center gap-3">
                       <img
                         src="/images/app-icon.jpg"
-                        alt="Mahmudul Hasan Pulok App Icon"
+                        alt="Sellora App Icon"
                         className="h-12 w-12 rounded-2xl border border-jade/40 shadow-jade-glow object-cover"
                       />
                       <div>
                         <h3 className="font-display text-lg font-bold text-ink">
-                          Install Mahmudul Hasan Pulok App
+                          Install Sellora App
                         </h3>
                         <p className="text-xs text-muted">
                           Works natively on Windows, macOS, Android & iPhone/iPad
@@ -203,7 +203,7 @@ export function InstallAppButton({
                       <div>
                         <div className="font-bold text-ink">Desktop (Chrome / Edge / Brave)</div>
                         <p className="text-muted mt-0.5">
-                          Click the <strong>Install icon (⊕)</strong> in the right side of your browser address bar, or open menu <strong>⋮ → Cast, save, and share → Install Mahmudul Hasan Pulok</strong>.
+                          Click the <strong>Install icon (⊕)</strong> in the right side of your browser address bar, or open menu <strong>⋮ → Cast, save, and share → Install Sellora</strong>.
                         </p>
                       </div>
                     </div>

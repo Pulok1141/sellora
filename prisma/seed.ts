@@ -546,7 +546,7 @@ async function main() {
   const statusTimeline: Record<string, Array<{ status: string; title: string; desc: string }>> = {
     PENDING: [{ status: "PENDING", title: "Order Captured", desc: "Order logged and awaiting confirmation." }],
     CONFIRMED: [
-      { status: "PENDING", title: "Order Captured", desc: "Order logged into Mahmudul Hasan Pulok OS." },
+      { status: "PENDING", title: "Order Captured", desc: "Order logged into Sellora." },
       { status: "CONFIRMED", title: "Order Confirmed", desc: "Inventory reserved and details verified." },
     ],
     PACKED: [

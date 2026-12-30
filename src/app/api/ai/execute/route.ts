@@ -139,7 +139,7 @@ export async function POST(request: Request) {
               orderId: o.id,
               status: "CONFIRMED",
               title: "AI Verified & Confirmed",
-              description: "Low-risk order auto-confirmed by Pulok Neural Core AI.",
+              description: "Low-risk order auto-confirmed by Sellora Neural Core AI.",
             },
           }),
         ])

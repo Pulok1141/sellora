@@ -12,12 +12,12 @@ export function BrandLogo({
 }) {
   return (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      {/* Static Executive Monogram Crest ("M" + "P" Architectural Seal) */}
+      {/* Static Executive Luxury Monogram — Sculpted Sellora "S" Ribbon Crest */}
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gradient p-[1.5px] shadow-sm">
         <div className="flex h-full w-full items-center justify-center rounded-[10.5px] bg-[#0B172A] dark:bg-[#130B1E]">
           <svg
-            width="23"
-            height="23"
+            width="22"
+            height="22"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -25,55 +25,61 @@ export function BrandLogo({
           >
             <defs>
               <linearGradient
-                id="mhpCrestGrad"
-                x1="3"
+                id="selloraCrestTop"
+                x1="4"
                 y1="4"
-                x2="21"
-                y2="20"
+                x2="20"
+                y2="14"
                 gradientUnits="userSpaceOnUse"
               >
                 <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="55%" stopColor="#7DD3FC" />
-                <stop offset="100%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#7DD3FC" />
+              </linearGradient>
+              <linearGradient
+                id="selloraCrestBottom"
+                x1="4"
+                y1="11"
+                x2="20"
+                y2="20"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#FFFFFF" />
               </linearGradient>
             </defs>
-            {/* Geometric executive M-crest pillars & chevron */}
+            {/* Upper sculpted S ribbon */}
             <path
-              d="M4.2 18.5V6.2L9.4 13.1L14.6 6.2V18.5"
-              stroke="url(#mhpCrestGrad)"
-              strokeWidth="2.45"
+              d="M17.8 7.1C16.6 5.5 14.5 4.7 12.1 4.7C8.9 4.7 6.6 6.3 6.6 8.6C6.6 10.9 8.6 11.9 11.8 12.4L13.1 12.6"
+              stroke="url(#selloraCrestTop)"
+              strokeWidth="2.8"
               strokeLinecap="round"
-              strokeLinejoin="round"
             />
-            {/* Refined executive P accent loop */}
+            {/* Lower sculpted S ribbon */}
             <path
-              d="M14.6 6.2H18.1C19.6 6.2 20.6 7.2 20.6 8.7C20.6 10.2 19.6 11.2 18.1 11.2H14.6"
-              stroke="#FFFFFF"
-              strokeWidth="2.25"
+              d="M10.9 11.6L12.3 11.8C15.5 12.3 17.5 13.4 17.5 15.7C17.5 18 15.1 19.5 11.9 19.5C9.5 19.5 7.4 18.6 6.2 17"
+              stroke="url(#selloraCrestBottom)"
+              strokeWidth="2.8"
               strokeLinecap="round"
-              strokeLinejoin="round"
             />
-            {/* Precision crown diamond accent */}
-            <rect x="8.15" y="15.8" width="2.5" height="2.5" rx="0.7" fill="#38BDF8" />
+            {/* Subtle luxury aura facet dot */}
+            <circle cx="17.8" cy="7.1" r="1.4" fill="#38BDF8" />
           </svg>
         </div>
       </div>
 
       {!compact && (
-        <div className="flex flex-col leading-none min-w-0">
+        <div className="flex flex-col leading-none">
           <div className="flex items-center gap-1.5">
-            <span className="font-display text-[13px] sm:text-[15px] font-bold tracking-tight text-ink whitespace-nowrap">
-              Mahmudul Hasan Pulok
+            <span className="font-display text-lg font-bold tracking-tight text-ink">
+              Sellora
+            </span>
+            <span className="rounded-md bg-brand-gradient px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-white">
+              AI
             </span>
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5">
-            <span className="rounded bg-brand-gradient px-1.5 py-[1px] font-mono text-[8.5px] font-bold uppercase tracking-wider text-white">
-              OS
-            </span>
-            <span className="text-[9.5px] font-semibold tracking-[0.12em] uppercase text-muted whitespace-nowrap">
-              Commerce AI
-            </span>
-          </div>
+          <span className="text-[9.5px] font-semibold tracking-[0.15em] uppercase text-muted mt-0.5">
+            Commerce OS
+          </span>
         </div>
       )}
     </div>

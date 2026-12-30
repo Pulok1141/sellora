@@ -558,7 +558,7 @@ export default function CloudVaultPage() {
                           <div className="font-mono text-[10px] text-muted">
                             {formatBytes(f.sizeBytes)} ·{" "}
                             {f.provider === "NUVIO_FREE_CLOUD"
-                              ? "FREE CLOUD VAULT"
+                              ? "SELLORA FREE CLOUD"
                               : f.provider.replace(/_/g, " ")}
                           </div>
                         </div>
@@ -738,7 +738,7 @@ export default function CloudVaultPage() {
                 className="w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2.5 text-ink"
               >
                 <option value="NUVIO_FREE_CLOUD" className="bg-surface">
-                  Built-In Free Cloud Vault (Active — Zero Config)
+                  Sellora Built-In Free Cloud Vault (Active — Zero Config)
                 </option>
                 <option value="CLOUDINARY_FREE" className="bg-surface">
                   Cloudinary Free Media Cloud (25 GB/mo Free)

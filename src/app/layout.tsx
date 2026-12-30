@@ -6,13 +6,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#EEF6FF",
+  themeColor: "#EBF5FF",
 };
 
 export const metadata: Metadata = {
-  title: "Mahmudul Hasan Pulok — AI Commerce OS",
+  title: "Sellora — AI Social-Commerce Operating System",
   description:
-    "Personal AI Social-Commerce Operating System by Mahmudul Hasan Pulok — turn WhatsApp, Instagram, Messenger & TikTok DMs into structured orders, synced inventory, branded invoices, live parcel tracking, and real net profit.",
+    "Sellora turns chaotic WhatsApp, Instagram, Messenger & TikTok DMs into structured orders, synced inventory, branded invoices, live parcel tracking, and real net profit.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/images/app-icon.jpg",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Mahmudul Hasan Pulok",
+    title: "Sellora",
   },
 };
 

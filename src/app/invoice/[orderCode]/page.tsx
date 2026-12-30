@@ -259,7 +259,7 @@ export default function InvoicePage() {
 
           <div className="mt-10 flex items-center justify-between border-t border-slate-100 pt-5 text-[11px] text-slate-500">
             <p className="max-w-md">{order.workspace.invoiceFooter}</p>
-            <span className="font-mono text-[10px] text-slate-400">Powered by Mahmudul Hasan Pulok OS</span>
+            <span className="font-mono text-[10px] text-slate-400">Powered by Sellora</span>
           </div>
         </div>
       ) : (

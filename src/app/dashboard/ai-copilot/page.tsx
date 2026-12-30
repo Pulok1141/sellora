@@ -65,7 +65,7 @@ export default function AiCopilotPage() {
       role: "assistant",
       engine: "nuvio-neural-core",
       content:
-        "Welcome to **Mahmudul Hasan Pulok · Neural AI Core** — your autonomous Chief Operating Officer wired directly into your live database.\n\nI can **audit profit leaks**, **forecast inventory stockouts**, **flag risky COD buyers**, **write viral product & campaign copy**, **crush DM objections**, and **execute real database updates in 1 click**.",
+        "Welcome to **Sellora Neural Core AI** — your autonomous Chief Operating Officer wired directly into your live database.\n\nI can **audit profit leaks**, **forecast inventory stockouts**, **flag risky COD buyers**, **write viral product & campaign copy**, **crush DM objections**, and **execute real database updates in 1 click**.",
       followUps: [
         "Give me today's CEO briefing",
         "Analyze my true net profit, ad ROAS & biggest leaks",
@@ -373,7 +373,7 @@ export default function AiCopilotPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                Mahmudul Hasan Pulok AI Core
+                Sellora Neural Core AI
               </h1>
               <span className="rounded-full border border-jade/40 bg-jade/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-jade">
                 Multi-Skill Agent
@@ -529,7 +529,7 @@ export default function AiCopilotPage() {
                 <input
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  placeholder="Ask Pulok AI anything about your store, profit, stock, COD risk, or growth..."
+                  placeholder="Ask Sellora AI anything about your store, profit, stock, COD risk, or growth..."
                   className="flex-1 rounded-xl border border-white/10 bg-canvas/80 px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-jade/50 focus:outline-none"
                 />
                 <MagneticButton type="submit" disabled={chatLoading || !chatInput.trim()}>

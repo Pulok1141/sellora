@@ -191,7 +191,7 @@ export function RoyalMotionShowcase() {
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <span className="mt-2 font-display text-xs font-bold text-white">
-                  MHP CORE
+                  SELLORA AI
                 </span>
                 <span className="font-mono text-[9px] text-sky-200 dark:text-purple-200/85">
                   RUNNING LIVE

@@ -92,7 +92,7 @@ export default function PublicTrackPage() {
           Please double-check your order code or contact the store directly.
         </p>
         <Link href="/" className="mt-5 text-xs font-bold text-jade hover:underline">
-          Explore Mahmudul Hasan Pulok OS
+          Explore Sellora Commerce OS
         </Link>
       </div>
     );
@@ -266,7 +266,7 @@ export default function PublicTrackPage() {
           >
             <Sparkles className="h-3.5 w-3.5 text-jade" />
             <span>
-              Tracked & Powered by <strong className="text-ink">Mahmudul Hasan Pulok OS</strong> — Launch your store free →
+              Tracked & Powered by <strong className="text-ink">Sellora</strong> — Launch your store free →
             </span>
           </Link>
         </div>

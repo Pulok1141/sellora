@@ -1,12 +1,12 @@
 {
-  "name": "Mahmudul Hasan Pulok — AI Commerce OS",
-  "short_name": "Mahmudul Pulok",
-  "description": "Personal AI Social-Commerce Operations Platform built for Mahmudul Hasan Pulok — WhatsApp, Instagram, Messenger & TikTok order automation.",
+  "name": "Sellora — AI Social-Commerce OS",
+  "short_name": "Sellora",
+  "description": "Sellora AI Social-Commerce Operating System — WhatsApp, Instagram, Messenger & TikTok order automation, inventory, CRM & profit ledger.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#EEF6FF",
+  "background_color": "#EBF5FF",
   "theme_color": "#0284C7",
   "categories": ["business", "productivity", "shopping"],
   "icons": [
