@@ -157,10 +157,10 @@ export function FloatingAiDock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.92 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="glass-strong mb-4 flex h-[560px] w-[92vw] max-w-[430px] flex-col overflow-hidden rounded-3xl border border-jade/30 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.8)]"
+            className="glass-strong mb-4 flex h-[min(560px,calc(100dvh-140px))] w-[92vw] max-w-[430px] flex-col overflow-hidden rounded-3xl border border-jade/30 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.8)]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5 bg-gradient-to-r from-jade/10 via-transparent to-coral/10">
+            <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3.5 bg-gradient-to-r from-jade/10 via-transparent to-coral/10">
               <div className="flex items-center gap-2.5">
                 <NeuralOrb size="sm" />
                 <div>
@@ -194,7 +194,7 @@ export function FloatingAiDock() {
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 space-y-3.5 overflow-y-auto p-4">
+            <div ref={scrollRef} className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4">
               {messages.map((msg) => (
                 <motion.div
                   key={msg.id}
@@ -300,13 +300,13 @@ export function FloatingAiDock() {
                 e.preventDefault();
                 sendPrompt();
               }}
-              className="flex items-center gap-2 border-t border-white/10 p-3 bg-surface/60"
+              className="flex shrink-0 items-center gap-2 border-t border-white/10 p-3 bg-surface/60"
             >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask AI to analyze, write, or execute..."
-                className="flex-1 rounded-xl border border-white/10 bg-canvas/70 px-3 py-2 text-xs text-ink placeholder:text-muted focus:border-jade/50 focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-white/10 bg-canvas/70 px-3 py-2 text-xs text-ink placeholder:text-muted focus:border-jade/50 focus:outline-none"
               />
               <button
                 type="submit"

@@ -91,25 +91,25 @@ export function SpotlightCard({
           : undefined
       }
       className={cn(
-        "glass-panel relative overflow-hidden rounded-2xl transition-colors duration-300",
+        "glass-panel isolate relative overflow-hidden rounded-2xl transition-colors duration-300",
         "hover:border-jade/35 shadow-glass-panel",
         className
       )}
       {...props}
     >
+      {children}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+        className="pointer-events-none !mt-0 !ml-0 absolute inset-x-6 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
+        className="pointer-events-none !mt-0 !ml-0 absolute -inset-px -z-10 rounded-2xl transition-opacity duration-300"
         style={{
           opacity: pos.active ? 1 : 0,
           background: `radial-gradient(380px circle at ${pos.x}px ${pos.y}px, ${glowColor}, transparent 65%)`,
         }}
       />
-      <div className="relative z-10 h-full">{children}</div>
     </motion.div>
   );
 }

@@ -267,7 +267,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-x-clip">
       <ScrollProgressBeam />
       <AuroraBackdrop />
 

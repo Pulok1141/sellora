@@ -307,7 +307,7 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1600px] flex-1 p-3.5 sm:p-6 lg:p-7 pb-44 md:pb-28">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 px-3.5 pt-3.5 pb-40 sm:px-6 sm:pt-6 sm:pb-40 md:pb-28 lg:px-7 lg:pt-7 lg:pb-28">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 10 }}

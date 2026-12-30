@@ -74,7 +74,7 @@ export default function AiCopilotPage() {
       ],
     },
   ]);
-  const chatEndRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
 
   // Tab 2: Store Audit
   const [auditLoading, setAuditLoading] = useState(false);
@@ -190,7 +190,12 @@ export default function AiCopilotPage() {
   };
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length > 1 && chatScrollRef.current) {
+      chatScrollRef.current.scrollTo({
+        top: chatScrollRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [messages]);
 
   const loadAudit = async () => {
@@ -423,8 +428,14 @@ export default function AiCopilotPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
           >
-            <SpotlightCard hoverLift={false} className="flex h-[620px] flex-col overflow-hidden border-jade/25">
-              <div className="flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+            <SpotlightCard
+              hoverLift={false}
+              className="flex h-[min(640px,calc(100dvh-270px))] min-h-[400px] flex-col overflow-hidden border-jade/25"
+            >
+              <div
+                ref={chatScrollRef}
+                className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-6"
+              >
                 {messages.map((msg) => (
                   <motion.div
                     key={msg.id}
@@ -516,7 +527,6 @@ export default function AiCopilotPage() {
                     <span>Querying live database & computing strategy...</span>
                   </div>
                 )}
-                <div ref={chatEndRef} />
               </div>
 
               <form
@@ -524,15 +534,19 @@ export default function AiCopilotPage() {
                   e.preventDefault();
                   sendCopilot();
                 }}
-                className="flex items-center gap-2.5 border-t border-white/10 bg-surface/80 p-4"
+                className="flex shrink-0 items-center gap-2.5 border-t border-white/10 bg-surface/90 p-3.5 sm:p-4"
               >
                 <input
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Ask Sellora AI anything about your store, profit, stock, COD risk, or growth..."
-                  className="flex-1 rounded-xl border border-white/10 bg-canvas/80 px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-jade/50 focus:outline-none"
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-canvas/85 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-ink placeholder:text-muted focus:border-jade/50 focus:outline-none"
                 />
-                <MagneticButton type="submit" disabled={chatLoading || !chatInput.trim()}>
+                <MagneticButton
+                  type="submit"
+                  disabled={chatLoading || !chatInput.trim()}
+                  className="shrink-0 whitespace-nowrap"
+                >
                   <Send className="h-4 w-4" />
                   <span className="hidden sm:inline">Run AI</span>
                 </MagneticButton>
