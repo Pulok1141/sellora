@@ -168,7 +168,7 @@ export default function PublicStorefrontPage() {
         <AuroraBackdrop />
         <h1 className="font-display text-2xl font-bold text-ink">Storefront Not Found</h1>
         <Link href="/" className="mt-4 text-xs font-bold text-jade hover:underline">
-          Launch your own Mini-Storefront on Nuvio OS →
+          Launch your own Mini-Storefront on Sellora →
         </Link>
       </div>
     );
@@ -259,7 +259,7 @@ export default function PublicStorefrontPage() {
                 className={cn(
                   "rounded-full border px-4 py-1.5 text-xs font-bold transition-all",
                   category === cat
-                    ? "border-transparent bg-gradient-to-r from-[#6D28D9] to-[#881337] text-white"
+                    ? "border-transparent bg-brand-gradient text-white"
                     : "border-white/10 bg-surface/70 text-muted hover:text-ink"
                 )}
               >
@@ -367,7 +367,7 @@ export default function PublicStorefrontPage() {
           >
             <Sparkles className="h-3.5 w-3.5 text-jade" />
             <span>
-              Instant Storefront Powered by <strong className="text-ink">Nuvio OS</strong>
+              Instant Storefront Powered by <strong className="text-ink">Sellora</strong>
             </span>
           </Link>
         </div>

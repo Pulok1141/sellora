@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { cn } from "@/lib/format";
 
 export function BrandLogo({
@@ -10,6 +10,10 @@ export function BrandLogo({
   compact?: boolean;
   className?: string;
 }) {
+  const uid = useId().replace(/:/g, "");
+  const topGradId = `sellora-top-${uid}`;
+  const botGradId = `sellora-bot-${uid}`;
+
   return (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       {/* Static Executive Luxury Monogram — Sculpted Sellora "S" Ribbon Crest */}
@@ -25,7 +29,7 @@ export function BrandLogo({
           >
             <defs>
               <linearGradient
-                id="selloraCrestTop"
+                id={topGradId}
                 x1="4"
                 y1="4"
                 x2="20"
@@ -36,7 +40,7 @@ export function BrandLogo({
                 <stop offset="100%" stopColor="#7DD3FC" />
               </linearGradient>
               <linearGradient
-                id="selloraCrestBottom"
+                id={botGradId}
                 x1="4"
                 y1="11"
                 x2="20"
@@ -50,14 +54,14 @@ export function BrandLogo({
             {/* Upper sculpted S ribbon */}
             <path
               d="M17.8 7.1C16.6 5.5 14.5 4.7 12.1 4.7C8.9 4.7 6.6 6.3 6.6 8.6C6.6 10.9 8.6 11.9 11.8 12.4L13.1 12.6"
-              stroke="url(#selloraCrestTop)"
+              stroke={`url(#${topGradId})`}
               strokeWidth="2.8"
               strokeLinecap="round"
             />
             {/* Lower sculpted S ribbon */}
             <path
               d="M10.9 11.6L12.3 11.8C15.5 12.3 17.5 13.4 17.5 15.7C17.5 18 15.1 19.5 11.9 19.5C9.5 19.5 7.4 18.6 6.2 17"
-              stroke="url(#selloraCrestBottom)"
+              stroke={`url(#${botGradId})`}
               strokeWidth="2.8"
               strokeLinecap="round"
             />
