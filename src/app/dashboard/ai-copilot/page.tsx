@@ -395,14 +395,14 @@ export default function AiCopilotPage() {
               onClick={() => setActiveTab(tab.id)}
               className={cn(
                 "relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors",
-                active ? "text-[#041014]" : "text-muted hover:text-ink"
+                active ? "text-white" : "text-muted hover:text-ink"
               )}
             >
               {active && (
                 <motion.span
                   layoutId="aiStudioTab"
                   transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                  className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-jade via-cyan-400 to-amberlux"
+                  className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-[#9333EA] via-[#A855F7] to-[#BE123C] shadow-jade-glow"
                 />
               )}
               <Icon className="relative z-10 h-4 w-4" />
@@ -434,7 +434,7 @@ export default function AiCopilotPage() {
                       className={cn(
                         "max-w-3xl rounded-2xl px-4 py-3 text-sm leading-relaxed",
                         msg.role === "user"
-                          ? "bg-gradient-to-br from-jade to-cyan-400 text-[#041014] font-semibold rounded-br-sm"
+                          ? "bg-gradient-to-br from-[#9333EA] to-[#BE123C] text-white font-semibold rounded-br-sm"
                           : "glass-panel border-white/10 text-ink rounded-bl-sm"
                       )}
                     >
@@ -588,8 +588,8 @@ export default function AiCopilotPage() {
                         />
                         <defs>
                           <linearGradient id="healthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#14F1C9" />
-                            <stop offset="100%" stopColor="#FFB84D" />
+                            <stop offset="0%" stopColor="#C084FC" />
+                            <stop offset="100%" stopColor="#E11D48" />
                           </linearGradient>
                         </defs>
                       </svg>

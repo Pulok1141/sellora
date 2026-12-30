@@ -146,14 +146,14 @@ export default function CustomersPage() {
                 onClick={() => setSegment(s.id)}
                 className={cn(
                   "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-                  segment === s.id ? "text-[#041014]" : "text-muted hover:text-ink"
+                  segment === s.id ? "text-white" : "text-muted hover:text-ink"
                 )}
               >
                 {segment === s.id && (
                   <motion.span
                     layoutId="crmSegPill"
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-jade to-amberlux"
+                    className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#BE123C]"
                   />
                 )}
                 <Icon className="relative z-10 h-3.5 w-3.5" />

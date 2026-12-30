@@ -149,7 +149,7 @@ export function FloatingAiDock() {
   }
 
   return (
-    <div className="no-print fixed bottom-20 right-4 z-50 lg:bottom-5 lg:right-5">
+    <div className="no-print fixed bottom-20 right-3 z-50 md:bottom-5 md:right-5">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -209,7 +209,7 @@ export function FloatingAiDock() {
                     className={cn(
                       "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed",
                       msg.role === "user"
-                        ? "bg-gradient-to-br from-jade to-cyan-400 text-[#041014] font-semibold rounded-br-sm"
+                        ? "bg-gradient-to-br from-[#9333EA] to-[#BE123C] text-white font-semibold rounded-br-sm"
                         : "glass-panel text-ink rounded-bl-sm border-white/10"
                     )}
                   >

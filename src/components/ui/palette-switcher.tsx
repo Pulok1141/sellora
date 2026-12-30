@@ -30,7 +30,7 @@ export function PaletteSwitcher({ compact = false }: { compact?: boolean }) {
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen((v) => !v)}
         aria-label="Choose Color Theme"
-        title="Switch Color Palette (5 Themes)"
+        title="Switch Luxury Color Theme"
         className="flex items-center gap-2 rounded-xl glass-panel px-2.5 py-2 text-xs font-semibold text-ink hover:border-jade/50 transition-colors"
       >
         <Palette className="h-3.5 w-3.5 text-jade shrink-0" />
@@ -53,10 +53,10 @@ export function PaletteSwitcher({ compact = false }: { compact?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="glass-strong absolute right-0 mt-2 w-60 rounded-2xl border border-jade/30 p-2.5 shadow-2xl z-50"
+            className="glass-strong absolute right-0 mt-2 w-68 min-w-[260px] rounded-2xl border border-jade/35 p-2.5 shadow-2xl z-50"
           >
             <div className="px-2 pb-2 pt-1 text-[10px] font-mono font-bold uppercase tracking-wider text-muted">
-              Signature Color Palettes
+              Royal Color Palettes
             </div>
             <div className="space-y-1">
               {PALETTES.map((p) => {
@@ -71,12 +71,12 @@ export function PaletteSwitcher({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition-all",
                       isSelected
-                        ? "bg-jade/15 text-ink font-bold border border-jade/35"
+                        ? "bg-jade/18 text-ink font-bold border border-jade/40"
                         : "text-muted hover:bg-surface-elevated/80 hover:text-ink border border-transparent"
                     )}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="flex items-center -space-x-1">
+                      <div className="flex items-center -space-x-1 shrink-0">
                         {p.swatches.map((hex, idx) => (
                           <span
                             key={idx}
@@ -85,9 +85,12 @@ export function PaletteSwitcher({ compact = false }: { compact?: boolean }) {
                           />
                         ))}
                       </div>
-                      <span>{p.name}</span>
+                      <div>
+                        <div className="leading-tight">{p.name}</div>
+                        <div className="text-[10px] text-muted font-normal">{p.subtitle}</div>
+                      </div>
                     </div>
-                    {isSelected && <Check className="h-3.5 w-3.5 text-jade" />}
+                    {isSelected && <Check className="h-3.5 w-3.5 text-jade shrink-0" />}
                   </button>
                 );
               })}

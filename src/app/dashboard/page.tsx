@@ -15,6 +15,9 @@ import {
   Activity,
   Zap,
   Loader2,
+  Cloud,
+  Store,
+  Wallet,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -144,52 +147,80 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header Strip */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-jade animate-pulse" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-jade">
-              Live Operations Pulse
-            </span>
-          </div>
-          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl mt-1">
-            {data.workspace.name} Command Center
-          </h1>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Animated Range Pills */}
-          <div className="inline-flex rounded-xl border border-white/10 bg-surface/80 p-1">
-            {([7, 30, 90] as const).map((d) => (
-              <button
-                key={d}
-                onClick={() => setRange(d)}
-                className={cn(
-                  "relative rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors",
-                  range === d ? "text-[#041014]" : "text-muted hover:text-ink"
-                )}
+      {/* Royal Velvet Executive Banner */}
+      <SpotlightCard
+        hoverLift={false}
+        className="border-white/15 bg-gradient-to-r from-[#1C0C2E]/90 via-[#0E0618]/95 to-[#33081B]/85 p-5 sm:p-6"
+        glowColor="rgba(192, 132, 252, 0.24)"
+      >
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1">
+              <span className="inline-flex h-2 w-2 rounded-full bg-jade animate-pulse" />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                Live Operations Pulse · Royal Edition
+              </span>
+            </div>
+            <h1 className="font-display text-2xl font-bold text-white sm:text-3xl tracking-tight">
+              {data.workspace.name}{" "}
+              <span className="text-gradient-aurora">Command Center</span>
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Link
+                href="/dashboard/cloud"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-purple-100 hover:border-jade/60 hover:text-white transition-colors"
               >
-                {range === d && (
-                  <motion.span
-                    layoutId="dashRangePill"
-                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                    className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-jade to-cyan-400"
-                  />
-                )}
-                <span className="relative z-10">{d}D</span>
-              </button>
-            ))}
+                <Cloud className="h-3 w-3 text-jade" /> Free Cloud Vault (25 GB)
+              </Link>
+              <Link
+                href="/dashboard/settings"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-purple-100 hover:border-coral/60 hover:text-white transition-colors"
+              >
+                <Wallet className="h-3 w-3 text-coral" /> 8 Payment Gateways Active
+              </Link>
+              <Link
+                href={`/s/${data.workspace.slug}`}
+                target="_blank"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-purple-100 hover:border-white/50 hover:text-white transition-colors"
+              >
+                <Store className="h-3 w-3 text-white" /> Live Boutique
+              </Link>
+            </div>
           </div>
 
-          <Link href="/dashboard/ai-copilot">
-            <MagneticButton variant="coral" size="sm">
-              <BrainCircuit className="h-4 w-4" />
-              <span>AI Executive Audit</span>
-            </MagneticButton>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Animated Range Pills */}
+            <div className="inline-flex rounded-xl border border-white/15 bg-black/40 p-1">
+              {([7, 30, 90] as const).map((d) => (
+                <button
+                  key={d}
+                  onClick={() => setRange(d)}
+                  className={cn(
+                    "relative rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors",
+                    range === d ? "text-white" : "text-muted hover:text-white"
+                  )}
+                >
+                  {range === d && (
+                    <motion.span
+                      layoutId="dashRangePill"
+                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#BE123C] shadow-jade-glow"
+                    />
+                  )}
+                  <span className="relative z-10">{d}D</span>
+                </button>
+              ))}
+            </div>
+
+            <Link href="/dashboard/ai-copilot">
+              <MagneticButton variant="coral" size="sm">
+                <BrainCircuit className="h-4 w-4" />
+                <span>AI Executive Audit</span>
+              </MagneticButton>
+            </Link>
+          </div>
         </div>
-      </div>
+      </SpotlightCard>
 
       {/* Top 4 Animated KPI Spotlight Cards */}
       <StaggerContainer className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -297,12 +328,12 @@ export default function DashboardPage() {
               <AreaChart data={data.chartSeries} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#14F1C9" stopOpacity={0.42} />
-                    <stop offset="100%" stopColor="#14F1C9" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor="#C084FC" stopOpacity={0.48} />
+                    <stop offset="100%" stopColor="#C084FC" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="profGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FF6B4A" stopOpacity={0.38} />
-                    <stop offset="100%" stopColor="#FF6B4A" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor="#E11D48" stopOpacity={0.44} />
+                    <stop offset="100%" stopColor="#E11D48" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
@@ -334,14 +365,14 @@ export default function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#14F1C9"
+                  stroke="#C084FC"
                   strokeWidth={2.5}
                   fill="url(#revGrad)"
                 />
                 <Area
                   type="monotone"
                   dataKey="profit"
-                  stroke="#FF6B4A"
+                  stroke="#E11D48"
                   strokeWidth={2.5}
                   fill="url(#profGrad)"
                 />

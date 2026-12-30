@@ -7,7 +7,10 @@ const checkoutSchema = z.object({
   customerName: z.string().min(2).max(120),
   customerPhone: z.string().min(5).max(40),
   shippingAddress: z.string().min(5).max(400),
-  paymentMethod: z.enum(["COD", "CARD", "PREPAID"]).default("COD"),
+  paymentMethod: z
+    .enum(["COD", "BKASH", "NAGAD", "ROCKET", "UPAY", "CARD", "BANK_TRANSFER", "STRIPE_PAYPAL", "PREPAID"])
+    .default("COD"),
+  paymentReference: z.string().max(120).default(""),
   notes: z.string().max(400).default(""),
   items: z
     .array(
@@ -38,6 +41,12 @@ export async function GET(
       brandColor: true,
       whatsappPhone: true,
       instagramHandle: true,
+      bkashNumber: true,
+      nagadNumber: true,
+      rocketNumber: true,
+      upayNumber: true,
+      bankAccountInfo: true,
+      enabledPayments: true,
     },
   });
 
@@ -160,6 +169,7 @@ export async function POST(
 
       const orderCode = generateOrderCode();
 
+      const isPaidMethod = d.paymentMethod !== "COD";
       return tx.order.create({
         data: {
           workspaceId: workspace.id,
@@ -169,9 +179,10 @@ export async function POST(
           customerPhone: d.customerPhone.trim(),
           shippingAddress: d.shippingAddress.trim(),
           channel: "STOREFRONT",
-          status: d.paymentMethod === "CARD" ? "CONFIRMED" : "PENDING",
+          status: isPaidMethod ? "CONFIRMED" : "PENDING",
           paymentMethod: d.paymentMethod,
-          paymentStatus: d.paymentMethod === "CARD" ? "PAID" : "UNPAID",
+          paymentStatus: isPaidMethod ? "PAID" : "UNPAID",
+          paymentReference: d.paymentReference,
           subtotalCents,
           shippingCents,
           discountCents: 0,

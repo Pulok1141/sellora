@@ -2,109 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
+/* DEFAULT SIGNATURE THEME: Imperial Velvet (Royal Purple · Obsidian Black · Deep Maroon · Pure White) */
 :root,
-[data-palette="alabaster"] {
+.dark,
+[data-palette="imperial"] {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --canvas: 246 244 239;
-  --surface: 255 255 255;
-  --surface-elevated: 239 235 227;
-  --ink: 10 20 28;
-  --muted: 86 102 115;
-  --border-subtle: rgba(10, 20, 28, 0.09);
-  --border-glow: rgba(10, 196, 162, 0.4);
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-strong: rgba(255, 255, 255, 0.94);
-  --spotlight-color: rgba(10, 196, 162, 0.14);
-  --accent-1: #05967d;
-  --accent-2: #0284c7;
-  --accent-3: #e84d2b;
-  --accent-gold: #d97706;
-  --orb-1: rgba(5, 150, 125, 0.16);
-  --orb-2: rgba(232, 77, 43, 0.13);
-  --orb-3: rgba(217, 119, 6, 0.12);
+  --canvas: 7 4 12;
+  --surface: 18 10 28;
+  --surface-elevated: 30 16 44;
+  --ink: 255 253 255;
+  --muted: 188 170 209;
+  --brand-primary: 192 132 252;
+  --brand-primary-light: 233 213 255;
+  --brand-primary-dark: 147 51 234;
+  --brand-maroon: 225 29 72;
+  --brand-maroon-light: 251 113 133;
+  --brand-maroon-dark: 136 19 55;
+  --brand-highlight: 255 255 255;
+  --border-subtle: rgba(216, 180, 254, 0.16);
+  --border-glow: rgba(168, 85, 247, 0.48);
+  --glass-bg: rgba(18, 10, 28, 0.76);
+  --glass-strong: rgba(22, 11, 34, 0.94);
+  --spotlight-color: rgba(192, 132, 252, 0.2);
+  --accent-1: #c084fc;
+  --accent-2: #9f1239;
+  --accent-3: #ffffff;
+  --accent-gold: #f43f5e;
+  --orb-1: rgba(147, 51, 234, 0.3);
+  --orb-2: rgba(159, 18, 57, 0.28);
+  --orb-3: rgba(255, 255, 255, 0.08);
+  --btn-text: #ffffff;
 }
 
-.dark,
+/* Crimson Noir (Deep Maroon · Pitch Black · Violet · Crisp White) */
+[data-palette="crimson"] {
+  --canvas: 8 3 6;
+  --surface: 24 8 16;
+  --surface-elevated: 38 12 24;
+  --ink: 255 250 252;
+  --muted: 204 166 180;
+  --brand-primary: 244 63 94;
+  --brand-primary-light: 253 164 175;
+  --brand-primary-dark: 159 18 57;
+  --brand-maroon: 192 132 252;
+  --brand-maroon-light: 216 180 254;
+  --brand-maroon-dark: 126 34 206;
+  --brand-highlight: 255 255 255;
+  --border-subtle: rgba(244, 63, 94, 0.2);
+  --border-glow: rgba(190, 18, 60, 0.52);
+  --glass-bg: rgba(24, 8, 16, 0.78);
+  --glass-strong: rgba(30, 10, 20, 0.94);
+  --spotlight-color: rgba(225, 29, 72, 0.22);
+  --accent-1: #e11d48;
+  --accent-2: #9333ea;
+  --accent-3: #ffffff;
+  --accent-gold: #c084fc;
+  --orb-1: rgba(159, 18, 57, 0.34);
+  --orb-2: rgba(126, 34, 206, 0.26);
+  --orb-3: rgba(255, 255, 255, 0.08);
+  --btn-text: #ffffff;
+}
+
+/* Royal Porcelain (Crisp White Light Mode · Royal Purple · Velvet Maroon · Black Ink) */
+[data-palette="porcelain"] {
+  --canvas: 250 247 252;
+  --surface: 255 255 255;
+  --surface-elevated: 243 236 249;
+  --ink: 18 10 26;
+  --muted: 96 76 112;
+  --brand-primary: 126 34 206;
+  --brand-primary-light: 168 85 247;
+  --brand-primary-dark: 88 28 135;
+  --brand-maroon: 159 18 57;
+  --brand-maroon-light: 225 29 72;
+  --brand-maroon-dark: 136 19 55;
+  --brand-highlight: 18 10 26;
+  --border-subtle: rgba(126, 34, 206, 0.14);
+  --border-glow: rgba(159, 18, 57, 0.36);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --spotlight-color: rgba(147, 51, 234, 0.14);
+  --accent-1: #7e22ce;
+  --accent-2: #9f1239;
+  --accent-3: #120a1a;
+  --accent-gold: #be123c;
+  --orb-1: rgba(147, 51, 234, 0.14);
+  --orb-2: rgba(159, 18, 57, 0.12);
+  --orb-3: rgba(192, 132, 252, 0.12);
+  --btn-text: #ffffff;
+}
+
+/* Aurora Jade (Obsidian · Bioluminescent Jade · Solar Coral) */
 [data-palette="aurora"] {
   --canvas: 5 10 14;
   --surface: 11 20 29;
   --surface-elevated: 16 29 42;
   --ink: 240 247 248;
   --muted: 138 160 176;
-  --border-subtle: rgba(148, 226, 213, 0.12);
+  --brand-primary: 20 241 201;
+  --brand-primary-light: 94 247 220;
+  --brand-primary-dark: 10 196 162;
+  --brand-maroon: 255 107 74;
+  --brand-maroon-light: 255 140 112;
+  --brand-maroon-dark: 224 72 42;
+  --brand-highlight: 255 184 77;
+  --border-subtle: rgba(148, 226, 213, 0.14);
   --border-glow: rgba(20, 241, 201, 0.4);
-  --glass-bg: rgba(11, 20, 29, 0.68);
-  --glass-strong: rgba(13, 24, 35, 0.9);
+  --glass-bg: rgba(11, 20, 29, 0.72);
+  --glass-strong: rgba(13, 24, 35, 0.92);
   --spotlight-color: rgba(20, 241, 201, 0.16);
   --accent-1: #14f1c9;
-  --accent-2: #38bdf8;
+  --accent-2: #06b6d4;
   --accent-3: #ff6b4a;
   --accent-gold: #ffb84d;
-  --orb-1: rgba(20, 241, 201, 0.2);
+  --orb-1: rgba(20, 241, 201, 0.22);
   --orb-2: rgba(255, 107, 74, 0.18);
   --orb-3: rgba(192, 132, 252, 0.16);
+  --btn-text: #041014;
 }
 
-[data-palette="amethyst"] {
-  --canvas: 9 5 20;
-  --surface: 19 11 38;
-  --surface-elevated: 29 17 56;
-  --ink: 248 244 255;
-  --muted: 168 152 199;
-  --border-subtle: rgba(192, 132, 252, 0.16);
-  --border-glow: rgba(236, 72, 153, 0.45);
-  --glass-bg: rgba(19, 11, 38, 0.72);
-  --glass-strong: rgba(24, 14, 48, 0.92);
-  --spotlight-color: rgba(192, 132, 252, 0.2);
-  --accent-1: #c084fc;
-  --accent-2: #ec4899;
-  --accent-3: #facc15;
-  --accent-gold: #f59e0b;
-  --orb-1: rgba(168, 85, 247, 0.26);
-  --orb-2: rgba(236, 72, 153, 0.22);
-  --orb-3: rgba(250, 204, 21, 0.14);
-}
-
-[data-palette="sunset"] {
-  --canvas: 5 16 12;
-  --surface: 10 28 22;
-  --surface-elevated: 16 41 32;
-  --ink: 242 252 247;
-  --muted: 141 178 163;
-  --border-subtle: rgba(52, 211, 153, 0.15);
-  --border-glow: rgba(251, 146, 60, 0.42);
-  --glass-bg: rgba(10, 28, 22, 0.72);
-  --glass-strong: rgba(13, 35, 27, 0.92);
-  --spotlight-color: rgba(52, 211, 153, 0.18);
-  --accent-1: #34d399;
-  --accent-2: #fb923c;
-  --accent-3: #fb7185;
-  --accent-gold: #fbbf24;
-  --orb-1: rgba(52, 211, 153, 0.24);
-  --orb-2: rgba(251, 146, 60, 0.2);
-  --orb-3: rgba(251, 113, 133, 0.17);
-}
-
+/* Midnight Sapphire (Sapphire Black · Electric Azure · Royal Purple) */
 [data-palette="cobalt"] {
-  --canvas: 4 11 26;
-  --surface: 9 21 44;
+  --canvas: 4 10 24;
+  --surface: 9 20 42;
   --surface-elevated: 14 31 64;
-  --ink: 240 247 255;
-  --muted: 141 166 201;
+  --ink: 245 249 255;
+  --muted: 148 172 208;
+  --brand-primary: 56 189 248;
+  --brand-primary-light: 125 211 252;
+  --brand-primary-dark: 2 132 199;
+  --brand-maroon: 168 85 247;
+  --brand-maroon-light: 192 132 252;
+  --brand-maroon-dark: 126 34 206;
+  --brand-highlight: 255 255 255;
   --border-subtle: rgba(56, 189, 248, 0.16);
-  --border-glow: rgba(163, 230, 53, 0.4);
-  --glass-bg: rgba(9, 21, 44, 0.72);
-  --glass-strong: rgba(12, 27, 56, 0.92);
+  --border-glow: rgba(168, 85, 247, 0.44);
+  --glass-bg: rgba(9, 20, 42, 0.75);
+  --glass-strong: rgba(12, 27, 56, 0.94);
   --spotlight-color: rgba(56, 189, 248, 0.19);
   --accent-1: #38bdf8;
   --accent-2: #818cf8;
-  --accent-3: #a3e635;
-  --accent-gold: #fbbf24;
+  --accent-3: #c084fc;
+  --accent-gold: #ffffff;
   --orb-1: rgba(56, 189, 248, 0.24);
-  --orb-2: rgba(129, 140, 248, 0.22);
-  --orb-3: rgba(163, 230, 53, 0.14);
+  --orb-2: rgba(147, 51, 234, 0.24);
+  --orb-3: rgba(255, 255, 255, 0.08);
+  --btn-text: #ffffff;
 }
 
 * {
@@ -128,61 +173,76 @@ body {
 
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-subtle);
 }
 
 .glass-strong {
   background: var(--glass-strong);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
   border: 1px solid var(--border-subtle);
 }
 
 .aurora-grid {
   background-size: 48px 48px;
-  background-image: linear-gradient(to right, rgba(20, 241, 201, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 241, 201, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(192, 132, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(190, 18, 60, 0.05) 1px, transparent 1px);
 }
 
 .text-gradient-aurora {
-  background: linear-gradient(115deg, var(--accent-1) 0%, var(--accent-2) 38%, var(--accent-gold) 72%, var(--accent-3) 100%);
+  background: linear-gradient(115deg, #ffffff 0%, var(--accent-1) 42%, var(--accent-gold) 78%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-palette="porcelain"] .text-gradient-aurora {
+  background: linear-gradient(115deg, #120a1a 0%, #7e22ce 45%, #9f1239 85%, #be123c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-jade {
-  background: linear-gradient(120deg, var(--accent-1) 0%, var(--accent-2) 100%);
+  background: linear-gradient(120deg, var(--accent-1) 0%, var(--accent-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .btn-aurora {
-  background: linear-gradient(120deg, var(--accent-1) 0%, var(--accent-2) 52%, var(--accent-gold) 100%);
-  background-size: 200% 200%;
+  background: linear-gradient(120deg, #9333ea 0%, #a855f7 38%, #9f1239 78%, #e11d48 100%);
+  background-size: 220% 220%;
   background-position: 0% 50%;
-  color: #041014;
+  color: #ffffff;
   font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: background-position 450ms ease, transform 200ms ease, box-shadow 300ms ease;
+}
+
+[data-palette="aurora"] .btn-aurora {
+  background: linear-gradient(120deg, #14f1c9 0%, #06b6d4 52%, #ffb84d 100%);
+  color: #041014;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .btn-aurora:hover {
   background-position: 100% 50%;
-  box-shadow: 0 12px 38px -10px var(--border-glow);
+  box-shadow: 0 14px 40px -10px var(--border-glow);
 }
 
 .btn-coral {
-  background: linear-gradient(120deg, var(--accent-3) 0%, var(--accent-gold) 100%);
-  color: #0b0e12;
+  background: linear-gradient(120deg, #881337 0%, #be123c 55%, #9333ea 100%);
+  color: #ffffff;
   font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: transform 200ms ease, box-shadow 300ms ease;
 }
 
 .btn-coral:hover {
-  box-shadow: 0 12px 34px -10px rgba(255, 107, 74, 0.55);
+  box-shadow: 0 14px 36px -10px rgba(190, 18, 60, 0.6);
 }
 
 .tabular-nums {
@@ -230,7 +290,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(138, 160, 176, 0.25);
+  background: rgba(192, 132, 252, 0.28);
   border-radius: 999px;
 }
 

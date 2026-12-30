@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Printer, ExternalLink, FileText, Tag, Loader2, ArrowLeft } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { cn, formatMoney } from "@/lib/format";
 
 interface InvoiceOrder {
@@ -79,14 +80,19 @@ export default function InvoicePage() {
 
   return (
     <div className="min-h-screen bg-[#070D14] py-8 px-4">
-      {/* Action Toolbar (Hidden in Print) */}
-      <div className="no-print mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0D1824] p-3">
-        <Link
-          href="/dashboard/orders"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-jade"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to Orders
-        </Link>
+      {/* Action Toolbar (Hidden in Print) with Top-Left Animated Logo */}
+      <div className="no-print mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-surface p-3">
+        <div className="flex items-center gap-3">
+          <Link href="/dashboard">
+            <BrandLogo compact />
+          </Link>
+          <Link
+            href="/dashboard/orders"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-jade"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Orders
+          </Link>
+        </div>
 
         <div className="flex items-center gap-2">
           <button

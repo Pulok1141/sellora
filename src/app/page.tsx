@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/motion-primitives";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { InstallAppButton } from "@/components/ui/install-app-button";
+import { RoyalMotionShowcase } from "@/components/home/royal-motion-showcase";
 import { cn, formatMoney } from "@/lib/format";
 import type { ParsedOrderResult } from "@/lib/ai-parser";
 
@@ -538,6 +539,9 @@ export default function LandingPage() {
       {/* Ecosystem Kinetic Marquee */}
       <MarqueeStrip items={ECOSYSTEM_MARQUEE} />
 
+      {/* Interactive Royal Purple · Black · Maroon · White Orbital Animation */}
+      <RoyalMotionShowcase />
+
       {/* Studio Visual Showcase Gallery */}
       <section id="gallery" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 items-center">
@@ -757,14 +761,14 @@ export default function LandingPage() {
                 onClick={() => setBillingCycle(cycle)}
                 className={cn(
                   "relative rounded-full px-5 py-2 text-xs font-bold capitalize transition-colors",
-                  billingCycle === cycle ? "text-[#041014]" : "text-muted hover:text-ink"
+                  billingCycle === cycle ? "text-white" : "text-muted hover:text-ink"
                 )}
               >
                 {billingCycle === cycle && (
                   <motion.span
                     layoutId="billingPill"
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-jade to-cyan-400"
+                    className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-[#9333EA] to-[#BE123C]"
                   />
                 )}
                 <span className="relative z-10">

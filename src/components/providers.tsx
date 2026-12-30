@@ -4,43 +4,49 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
 
-export type PaletteId = "aurora" | "amethyst" | "sunset" | "cobalt" | "alabaster";
+export type PaletteId = "imperial" | "crimson" | "porcelain" | "aurora" | "cobalt";
 
 export const PALETTES: Array<{
   id: PaletteId;
   name: string;
+  subtitle: string;
   mode: "dark" | "light";
-  swatches: [string, string, string];
+  swatches: [string, string, string, string];
 }> = [
+  {
+    id: "imperial",
+    name: "Imperial Velvet",
+    subtitle: "Purple · Black · Maroon · White",
+    mode: "dark",
+    swatches: ["#A855F7", "#07040C", "#9F1239", "#FFFFFF"],
+  },
+  {
+    id: "crimson",
+    name: "Crimson Noir",
+    subtitle: "Maroon · Pitch Black · Violet · White",
+    mode: "dark",
+    swatches: ["#BE123C", "#080306", "#C084FC", "#FFFFFF"],
+  },
+  {
+    id: "porcelain",
+    name: "Royal Porcelain",
+    subtitle: "Pure White · Purple · Maroon",
+    mode: "light",
+    swatches: ["#FFFFFF", "#7E22CE", "#9F1239", "#120A1A"],
+  },
   {
     id: "aurora",
     name: "Aurora Obsidian",
+    subtitle: "Jade · Obsidian · Coral",
     mode: "dark",
-    swatches: ["#14F1C9", "#38BDF8", "#FF6B4A"],
-  },
-  {
-    id: "amethyst",
-    name: "Royal Amethyst",
-    mode: "dark",
-    swatches: ["#C084FC", "#EC4899", "#FACC15"],
-  },
-  {
-    id: "sunset",
-    name: "Emerald Sunset",
-    mode: "dark",
-    swatches: ["#34D399", "#FB923C", "#FB7185"],
+    swatches: ["#14F1C9", "#050A0E", "#FF6B4A", "#FFB84D"],
   },
   {
     id: "cobalt",
-    name: "Cobalt Neon",
+    name: "Midnight Sapphire",
+    subtitle: "Azure · Violet · Deep Navy",
     mode: "dark",
-    swatches: ["#38BDF8", "#818CF8", "#A3E635"],
-  },
-  {
-    id: "alabaster",
-    name: "Alabaster Silk",
-    mode: "light",
-    swatches: ["#05967D", "#E84D2B", "#D97706"],
+    swatches: ["#38BDF8", "#040A18", "#A855F7", "#FFFFFF"],
   },
 ];
 
@@ -52,7 +58,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  palette: "aurora",
+  palette: "imperial",
   theme: "dark",
   setPalette: () => {},
   toggleTheme: () => {},
@@ -69,18 +75,17 @@ function applyPaletteToDom(id: PaletteId) {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [palette, setPaletteState] = useState<PaletteId>("aurora");
+  const [palette, setPaletteState] = useState<PaletteId>("imperial");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("nuvio_palette") as PaletteId | null;
+    const saved = window.localStorage.getItem("nuvio_palette_v2") as PaletteId | null;
     if (saved && PALETTES.some((p) => p.id === saved)) {
       setPaletteState(saved);
       applyPaletteToDom(saved);
     } else {
-      applyPaletteToDom("aurora");
+      applyPaletteToDom("imperial");
     }
 
-    // Register Service Worker for real PWA installability
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
@@ -88,7 +93,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const setPalette = (id: PaletteId) => {
     setPaletteState(id);
-    window.localStorage.setItem("nuvio_palette", id);
+    window.localStorage.setItem("nuvio_palette_v2", id);
     applyPaletteToDom(id);
   };
 
@@ -96,7 +101,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     PALETTES.find((p) => p.id === palette)?.mode ?? "dark";
 
   const toggleTheme = () => {
-    const next: PaletteId = theme === "dark" ? "alabaster" : "aurora";
+    const next: PaletteId = theme === "dark" ? "porcelain" : "imperial";
     setPalette(next);
   };
 
@@ -110,10 +115,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
           toastOptions={{
             style: {
               background:
-                theme === "dark" ? "rgba(11, 20, 29, 0.94)" : "rgba(255, 255, 255, 0.96)",
-              border: "1px solid rgba(20, 241, 201, 0.3)",
+                theme === "dark" ? "rgba(22, 11, 34, 0.95)" : "rgba(255, 255, 255, 0.96)",
+              border: "1px solid rgba(192, 132, 252, 0.35)",
               backdropFilter: "blur(16px)",
-              color: theme === "dark" ? "#F0F7F8" : "#0A141C",
+              color: theme === "dark" ? "#FFFDFF" : "#120A1A",
             },
           }}
         />

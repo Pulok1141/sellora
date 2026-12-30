@@ -140,6 +140,19 @@ export const CHANNEL_CONFIG: Record<
   },
 };
 
+export const PAYMENT_METHODS = [
+  { id: "COD", label: "Cash on Delivery", badge: "Pay on Arrival", requiresRef: false, accent: "#C084FC" },
+  { id: "BKASH", label: "bKash", badge: "BD Mobile Wallet", requiresRef: true, accent: "#E2136E" },
+  { id: "NAGAD", label: "Nagad", badge: "BD Instant Pay", requiresRef: true, accent: "#F97316" },
+  { id: "ROCKET", label: "Rocket (DBBL)", badge: "Mobile Banking", requiresRef: true, accent: "#8B5CF6" },
+  { id: "UPAY", label: "Upay", badge: "Digital Wallet", requiresRef: true, accent: "#FACC15" },
+  { id: "CARD", label: "Visa / Mastercard", badge: "Debit & Credit", requiresRef: true, accent: "#38BDF8" },
+  { id: "BANK_TRANSFER", label: "Bank / SSLCommerz", badge: "NPSB / BEFTN", requiresRef: true, accent: "#10B981" },
+  { id: "STRIPE_PAYPAL", label: "Stripe / PayPal", badge: "Global USD/EUR", requiresRef: true, accent: "#818CF8" },
+] as const;
+
+export type PaymentMethodId = (typeof PAYMENT_METHODS)[number]["id"];
+
 export const CURRENCIES = [
   { code: "BDT", symbol: "৳", name: "Bangladeshi Taka" },
   { code: "USD", symbol: "$", name: "US Dollar" },

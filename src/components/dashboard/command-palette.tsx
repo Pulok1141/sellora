@@ -13,6 +13,7 @@ import {
   Users,
   BarChart3,
   Send,
+  Cloud,
   Settings,
   Store,
   CornerDownLeft,
@@ -107,6 +108,13 @@ export function CommandPalette({
       href: "/dashboard/automations",
       icon: Send,
       keywords: "templates whatsapp broadcast message automation",
+    },
+    {
+      label: "Cloud Vault & Team Users",
+      hint: "25 GB Free Cloud Storage, backups & staff logins",
+      href: "/dashboard/cloud",
+      icon: Cloud,
+      keywords: "cloud storage backup upload team users staff",
     },
     {
       label: "Store & Plan Settings",

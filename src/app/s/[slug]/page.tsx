@@ -26,7 +26,8 @@ import {
 } from "@/components/ui/motion-primitives";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { InstallAppButton } from "@/components/ui/install-app-button";
-import { cn, formatMoney } from "@/lib/format";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { PAYMENT_METHODS, cn, formatMoney } from "@/lib/format";
 
 interface StoreProduct {
   id: string;
@@ -48,6 +49,12 @@ interface StoreInfo {
   currencySymbol: string;
   defaultShippingCents: number;
   instagramHandle: string;
+  bkashNumber?: string;
+  nagadNumber?: string;
+  rocketNumber?: string;
+  upayNumber?: string;
+  bankAccountInfo?: string;
+  enabledPayments?: string;
 }
 
 export default function PublicStorefrontPage() {
@@ -65,7 +72,8 @@ export default function PublicStorefrontPage() {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [shippingAddress, setShippingAddress] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"COD" | "CARD">("COD");
+  const [paymentMethod, setPaymentMethod] = useState<string>("COD");
+  const [paymentReference, setPaymentReference] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -130,6 +138,7 @@ export default function PublicStorefrontPage() {
           customerPhone,
           shippingAddress,
           paymentMethod,
+          paymentReference,
           items: cartItems.map((i) => ({ productId: i.product.id, quantity: i.qty })),
         }),
       });
@@ -177,14 +186,19 @@ export default function PublicStorefrontPage() {
       {/* Storefront Glass Header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-canvas/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-jade shadow-jade-glow" />
-              <h1 className="truncate font-display text-lg sm:text-xl font-bold text-ink">
-                {store.name}
-              </h1>
+          <div className="flex items-center gap-3 min-w-0">
+            <Link href="/" className="shrink-0">
+              <BrandLogo compact />
+            </Link>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-jade shadow-jade-glow" />
+                <h1 className="truncate font-display text-lg sm:text-xl font-bold text-ink">
+                  {store.name}
+                </h1>
+              </div>
+              <p className="truncate text-[11px] text-muted">{store.tagline}</p>
             </div>
-            <p className="truncate text-[11px] text-muted">{store.tagline}</p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -448,27 +462,65 @@ export default function PublicStorefrontPage() {
                         className="w-full rounded-xl border border-white/10 bg-canvas/80 p-3 text-sm text-ink"
                       />
 
-                      <div className="grid grid-cols-2 gap-2">
-                        {(
-                          [
-                            { id: "COD", label: "Cash on Delivery" },
-                            { id: "CARD", label: "Instant Prepaid Card" },
-                          ] as const
-                        ).map((pm) => (
-                          <button
-                            type="button"
-                            key={pm.id}
-                            onClick={() => setPaymentMethod(pm.id)}
-                            className={cn(
-                              "rounded-xl border py-2.5 text-xs font-bold",
-                              paymentMethod === pm.id
-                                ? "border-jade bg-jade/15 text-jade"
-                                : "border-white/10 bg-canvas/60 text-muted"
-                            )}
-                          >
-                            {pm.label}
-                          </button>
-                        ))}
+                      <div className="space-y-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                          Select Payment Method
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {PAYMENT_METHODS.filter((pm) =>
+                            !store.enabledPayments
+                              ? true
+                              : store.enabledPayments.split(",").includes(pm.id)
+                          ).map((pm) => (
+                            <button
+                              type="button"
+                              key={pm.id}
+                              onClick={() => setPaymentMethod(pm.id)}
+                              className={cn(
+                                "rounded-xl border px-2.5 py-2 text-left transition-all",
+                                paymentMethod === pm.id
+                                  ? "border-jade bg-jade/18 text-ink font-bold"
+                                  : "border-white/10 bg-canvas/60 text-muted hover:text-ink"
+                              )}
+                            >
+                              <div className="flex items-center gap-1.5 text-[11px] font-bold">
+                                <span
+                                  className="h-2 w-2 rounded-full shrink-0"
+                                  style={{ backgroundColor: pm.accent }}
+                                />
+                                <span className="truncate">{pm.label}</span>
+                              </div>
+                              <div className="text-[9px] text-muted truncate mt-0.5">
+                                {pm.badge}
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+
+                        {paymentMethod !== "COD" && (
+                          <div className="rounded-xl border border-jade/30 bg-jade/10 p-3 space-y-2 text-[11px]">
+                            <div className="font-semibold text-ink">
+                              {paymentMethod === "BKASH" && `Send Money / Payment to bKash: ${store.bkashNumber || "01711-002233"}`}
+                              {paymentMethod === "NAGAD" && `Send Money / Payment to Nagad: ${store.nagadNumber || "01811-002233"}`}
+                              {paymentMethod === "ROCKET" && `Send Money to Rocket: ${store.rocketNumber || "01711-002233-4"}`}
+                              {paymentMethod === "UPAY" && `Send Money to Upay: ${store.upayNumber || "01911-002233"}`}
+                              {paymentMethod === "BANK_TRANSFER" && `Bank / SSLCommerz: ${store.bankAccountInfo || "City Bank PLC"}`}
+                              {paymentMethod === "CARD" && "Visa / Mastercard / Amex Instant Verification"}
+                              {paymentMethod === "STRIPE_PAYPAL" && "International Stripe / PayPal Express Checkout"}
+                            </div>
+                            <input
+                              required
+                              value={paymentReference}
+                              onChange={(e) => setPaymentReference(e.target.value)}
+                              placeholder={
+                                paymentMethod === "CARD"
+                                  ? "Card Last 4 Digits / Approval Ref (e.g. VISA-4242)"
+                                  : "Enter Transaction ID / TrxID (e.g. BKS9A28F1K)"
+                              }
+                              className="w-full rounded-lg border border-white/15 bg-canvas/90 px-3 py-2 font-mono text-xs text-ink"
+                            />
+                          </div>
+                        )}
                       </div>
 
                       <div className="rounded-xl border border-white/10 bg-canvas/70 p-3.5 space-y-1.5">

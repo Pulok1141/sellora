@@ -22,6 +22,15 @@ const updateWorkspaceSchema = z.object({
   instagramHandle: z.string().max(60).optional(),
   invoiceFooter: z.string().max(300).optional(),
   plan: z.enum(["FREE", "STARTER", "GROWTH", "SCALE"]).optional(),
+  bkashNumber: z.string().max(80).optional(),
+  nagadNumber: z.string().max(80).optional(),
+  rocketNumber: z.string().max(80).optional(),
+  upayNumber: z.string().max(80).optional(),
+  bankAccountInfo: z.string().max(240).optional(),
+  enabledPayments: z.string().max(240).optional(),
+  cloudProvider: z.string().max(60).optional(),
+  cloudEndpoint: z.string().max(240).optional(),
+  cloudBucket: z.string().max(120).optional(),
 });
 
 export async function GET() {

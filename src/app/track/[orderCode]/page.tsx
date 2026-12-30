@@ -16,6 +16,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { AuroraBackdrop, SpotlightCard } from "@/components/ui/motion-primitives";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { cn, formatMoney } from "@/lib/format";
 
 const STEPS = [
@@ -113,11 +114,16 @@ export default function PublicTrackPage() {
       <AuroraBackdrop />
 
       <div className="mx-auto max-w-2xl space-y-6">
-        {/* Store Header */}
+        {/* Store Header with Top-Left Animated Logo */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="font-display text-xl font-bold text-ink">{store.name}</div>
-            <div className="text-xs text-muted">{store.tagline}</div>
+          <div className="flex items-center gap-3">
+            <Link href="/">
+              <BrandLogo compact />
+            </Link>
+            <div>
+              <div className="font-display text-xl font-bold text-ink">{store.name}</div>
+              <div className="text-xs text-muted">{store.tagline}</div>
+            </div>
           </div>
           <Link
             href={`/s/${store.slug}`}

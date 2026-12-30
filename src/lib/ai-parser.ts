@@ -28,7 +28,7 @@ export interface ParsedOrderResult {
   customerPhone: string;
   shippingAddress: string;
   channel: string;
-  paymentMethod: "COD" | "PREPAID" | "CARD" | "BANK_TRANSFER";
+  paymentMethod: "COD" | "BKASH" | "NAGAD" | "ROCKET" | "UPAY" | "PREPAID" | "CARD" | "BANK_TRANSFER" | "STRIPE_PAYPAL";
   paymentStatus: "UNPAID" | "PAID";
   notes: string;
   items: ParsedOrderItem[];
@@ -152,14 +152,34 @@ function parseLocally(
   let paymentMethod: ParsedOrderResult["paymentMethod"] = "COD";
   let paymentStatus: ParsedOrderResult["paymentStatus"] = "UNPAID";
 
-  if (/\b(?:paid|prepaid|transferred|sent payment|bkash|nagad|zelle|venmo|apple pay|card paid)\b/i.test(lower)) {
+  if (/\bbkash\b/i.test(lower)) {
+    paymentMethod = "BKASH";
+    paymentStatus = /\bpaid|sent|done|trx/i.test(lower) ? "PAID" : "UNPAID";
+    signals.push("bKash mobile payment detected");
+  } else if (/\bnagad\b/i.test(lower)) {
+    paymentMethod = "NAGAD";
+    paymentStatus = /\bpaid|sent|done|trx/i.test(lower) ? "PAID" : "UNPAID";
+    signals.push("Nagad mobile payment detected");
+  } else if (/\brocket\b/i.test(lower)) {
+    paymentMethod = "ROCKET";
+    paymentStatus = /\bpaid|sent|done|trx/i.test(lower) ? "PAID" : "UNPAID";
+    signals.push("Rocket (DBBL) payment detected");
+  } else if (/\bupay\b/i.test(lower)) {
+    paymentMethod = "UPAY";
+    paymentStatus = /\bpaid|sent|done|trx/i.test(lower) ? "PAID" : "UNPAID";
+    signals.push("Upay wallet detected");
+  } else if (/\b(?:stripe|paypal)\b/i.test(lower)) {
+    paymentMethod = "STRIPE_PAYPAL";
+    paymentStatus = "PAID";
+    signals.push("International Stripe/PayPal payment detected");
+  } else if (/\b(?:paid|prepaid|transferred|sent payment|zelle|venmo|apple pay|card paid)\b/i.test(lower)) {
     paymentMethod = /\bcard\b/i.test(lower) ? "CARD" : "PREPAID";
     paymentStatus = "PAID";
     signals.push("Prepaid / payment confirmation detected");
-  } else if (/\b(?:bank transfer|wire)\b/i.test(lower)) {
+  } else if (/\b(?:bank transfer|wire|sslcommerz)\b/i.test(lower)) {
     paymentMethod = "BANK_TRANSFER";
     paymentStatus = /\bpaid|sent|done\b/i.test(lower) ? "PAID" : "UNPAID";
-    signals.push("Bank transfer selected");
+    signals.push("Bank / SSLCommerz transfer selected");
   } else if (/\b(?:cod|cash on delivery|cash|pay on delivery)\b/i.test(lower)) {
     paymentMethod = "COD";
     paymentStatus = "UNPAID";

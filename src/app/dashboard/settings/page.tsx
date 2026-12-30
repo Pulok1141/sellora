@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Store,
   KeyRound,
@@ -10,10 +11,12 @@ import {
   ExternalLink,
   Sparkles,
   Loader2,
+  Wallet,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SpotlightCard, MagneticButton } from "@/components/ui/motion-primitives";
-import { CURRENCIES, cn } from "@/lib/format";
+import { CURRENCIES, PAYMENT_METHODS, cn } from "@/lib/format";
 
 const PLANS = [
   { id: "FREE", name: "Free", price: "৳0/mo", limit: "30 orders/mo" },
@@ -38,6 +41,22 @@ export default function SettingsPage() {
   const [monthlyOrderCount, setMonthlyOrderCount] = useState(0);
   const [monthlyOrderLimit, setMonthlyOrderLimit] = useState(2000);
 
+  // Payment Gateways Configuration
+  const [bkashNumber, setBkashNumber] = useState("01711-002233 (Merchant)");
+  const [nagadNumber, setNagadNumber] = useState("01811-002233 (Merchant)");
+  const [rocketNumber, setRocketNumber] = useState("01711-002233-4");
+  const [upayNumber, setUpayNumber] = useState("01911-002233");
+  const [bankAccountInfo, setBankAccountInfo] = useState("");
+  const [enabledPayments, setEnabledPayments] = useState<string[]>(
+    PAYMENT_METHODS.map((p) => p.id)
+  );
+
+  // Interactive Plan Checkout Modal
+  const [checkoutPlan, setCheckoutPlan] = useState<(typeof PLANS)[number] | null>(null);
+  const [planPayMethod, setPlanPayMethod] = useState("BKASH");
+  const [planPayRef, setPlanPayRef] = useState("");
+  const [upgrading, setUpgrading] = useState(false);
+
   // Optional Gemini API key stored client-side for live LLM upgrades
   const [geminiKey, setGeminiKey] = useState("");
 
@@ -60,6 +79,16 @@ export default function SettingsPage() {
           setInvoiceFooter(w.invoiceFooter);
           setPlan(w.plan);
           setMonthlyOrderLimit(w.monthlyOrderLimit);
+          if (w.bkashNumber) setBkashNumber(w.bkashNumber);
+          if (w.nagadNumber) setNagadNumber(w.nagadNumber);
+          if (w.rocketNumber) setRocketNumber(w.rocketNumber);
+          if (w.upayNumber) setUpayNumber(w.upayNumber);
+          if (w.bankAccountInfo) setBankAccountInfo(w.bankAccountInfo);
+          if (w.enabledPayments) {
+            setEnabledPayments(
+              w.enabledPayments.split(",").map((x: string) => x.trim()).filter(Boolean)
+            );
+          }
         }
         if (typeof d.monthlyOrderCount === "number") {
           setMonthlyOrderCount(d.monthlyOrderCount);
@@ -84,6 +113,12 @@ export default function SettingsPage() {
           whatsappPhone,
           instagramHandle,
           invoiceFooter,
+          bkashNumber,
+          nagadNumber,
+          rocketNumber,
+          upayNumber,
+          bankAccountInfo,
+          enabledPayments: enabledPayments.join(","),
         }),
       });
       const data = await res.json();
@@ -112,6 +147,26 @@ export default function SettingsPage() {
     } catch {
       toast.error("Plan update failed");
     }
+  };
+
+  const togglePaymentMethod = (id: string) => {
+    setEnabledPayments((prev) =>
+      prev.includes(id)
+        ? prev.length > 1
+          ? prev.filter((x) => x !== id)
+          : prev
+        : [...prev, id]
+    );
+  };
+
+  const confirmPlanCheckout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!checkoutPlan) return;
+    setUpgrading(true);
+    await switchPlan(checkoutPlan.id);
+    setUpgrading(false);
+    setCheckoutPlan(null);
+    setPlanPayRef("");
   };
 
   const saveGeminiKey = () => {
@@ -245,9 +300,87 @@ export default function SettingsPage() {
               />
             </div>
 
+            {/* All Payment Gateways Config */}
+            <div className="space-y-3 border-t border-white/10 pt-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+                  <Wallet className="h-4 w-4 text-jade" /> Active Storefront Payment Gateways
+                </h3>
+                <span className="font-mono text-[10px] text-jade">
+                  {enabledPayments.length}/{PAYMENT_METHODS.length} enabled
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {PAYMENT_METHODS.map((pm) => {
+                  const active = enabledPayments.includes(pm.id);
+                  return (
+                    <button
+                      type="button"
+                      key={pm.id}
+                      onClick={() => togglePaymentMethod(pm.id)}
+                      className={cn(
+                        "rounded-xl border px-3 py-1.5 text-[11px] font-bold transition-all",
+                        active
+                          ? "border-jade bg-jade/18 text-ink"
+                          : "border-white/10 bg-canvas/50 text-muted opacity-60"
+                      )}
+                    >
+                      {active ? "✓ " : ""}
+                      {pm.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                <div>
+                  <label className="font-semibold text-muted">bKash Merchant / Personal</label>
+                  <input
+                    value={bkashNumber}
+                    onChange={(e) => setBkashNumber(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 font-mono text-ink"
+                  />
+                </div>
+                <div>
+                  <label className="font-semibold text-muted">Nagad Number</label>
+                  <input
+                    value={nagadNumber}
+                    onChange={(e) => setNagadNumber(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 font-mono text-ink"
+                  />
+                </div>
+                <div>
+                  <label className="font-semibold text-muted">Rocket (DBBL) Number</label>
+                  <input
+                    value={rocketNumber}
+                    onChange={(e) => setRocketNumber(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 font-mono text-ink"
+                  />
+                </div>
+                <div>
+                  <label className="font-semibold text-muted">Upay Number</label>
+                  <input
+                    value={upayNumber}
+                    onChange={(e) => setUpayNumber(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 font-mono text-ink"
+                  />
+                </div>
+              </div>
+
+              <div className="text-xs">
+                <label className="font-semibold text-muted">Bank / SSLCommerz Account Info</label>
+                <input
+                  value={bankAccountInfo}
+                  onChange={(e) => setBankAccountInfo(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 text-ink"
+                />
+              </div>
+            </div>
+
             <MagneticButton type="submit" disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-              <span>Save Brand Configuration</span>
+              <span>Save Brand & Payment Settings</span>
             </MagneticButton>
           </form>
         </SpotlightCard>
@@ -309,7 +442,9 @@ export default function SettingsPage() {
               {PLANS.map((p) => (
                 <button
                   key={p.id}
-                  onClick={() => switchPlan(p.id)}
+                  onClick={() =>
+                    p.id === "FREE" ? switchPlan("FREE") : setCheckoutPlan(p)
+                  }
                   className={cn(
                     "rounded-xl border p-3 text-left transition-all",
                     plan === p.id
@@ -328,6 +463,81 @@ export default function SettingsPage() {
           </SpotlightCard>
         </div>
       </div>
+
+      {/* Workable Plan Payment Checkout Modal */}
+      <AnimatePresence>
+        {checkoutPlan && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setCheckoutPlan(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-md"
+          >
+            <motion.form
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              onClick={(e) => e.stopPropagation()}
+              onSubmit={confirmPlanCheckout}
+              className="glass-strong w-full max-w-md rounded-2xl border border-jade/35 p-6 space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-ink">
+                    Upgrade to Nuvio {checkoutPlan.name}
+                  </h3>
+                  <p className="font-mono text-xs text-jade">
+                    {checkoutPlan.price} · {checkoutPlan.limit}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCheckoutPlan(null)}
+                  className="text-muted hover:text-ink"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
+                {PAYMENT_METHODS.filter((m) => m.id !== "COD").map((pm) => (
+                  <button
+                    type="button"
+                    key={pm.id}
+                    onClick={() => setPlanPayMethod(pm.id)}
+                    className={cn(
+                      "rounded-xl border px-3 py-2 text-left font-bold transition-all",
+                      planPayMethod === pm.id
+                        ? "border-jade bg-jade/18 text-ink"
+                        : "border-white/10 bg-canvas/60 text-muted"
+                    )}
+                  >
+                    {pm.label}
+                  </button>
+                ))}
+              </div>
+
+              <input
+                required
+                value={planPayRef}
+                onChange={(e) => setPlanPayRef(e.target.value)}
+                placeholder="Enter TrxID / Card Last 4 / Payment Ref"
+                className="w-full rounded-xl border border-white/15 bg-canvas/85 px-3.5 py-2.5 font-mono text-xs text-ink"
+              />
+
+              <MagneticButton type="submit" disabled={upgrading} className="w-full">
+                {upgrading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="h-4 w-4" />
+                )}
+                <span>Pay & Activate {checkoutPlan.name} Plan</span>
+              </MagneticButton>
+            </motion.form>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -193,7 +193,7 @@ export default function OrdersPage() {
           shippingAddress: mAddr,
           channel: mChannel,
           paymentMethod: mPayment,
-          paymentStatus: mPayment === "CARD" || mPayment === "PREPAID" ? "PAID" : "UNPAID",
+          paymentStatus: mPayment !== "COD" ? "PAID" : "UNPAID",
           items: [
             {
               productId: prod.id,
@@ -270,14 +270,14 @@ export default function OrdersPage() {
                   onClick={() => setView(v.id)}
                   className={cn(
                     "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-                    view === v.id ? "text-[#041014]" : "text-muted hover:text-ink"
+                    view === v.id ? "text-white" : "text-muted hover:text-ink"
                   )}
                 >
                   {view === v.id && (
                     <motion.span
                       layoutId="orderViewPill"
                       transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-jade to-cyan-400"
+                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#9333EA] to-[#BE123C]"
                     />
                   )}
                   <Icon className="relative z-10 h-3.5 w-3.5" />
@@ -772,8 +772,13 @@ export default function OrdersPage() {
                     className="rounded-xl border border-white/10 bg-canvas/80 px-3 py-2.5 text-ink"
                   >
                     <option value="COD" className="bg-surface">Cash on Delivery</option>
-                    <option value="PREPAID" className="bg-surface">Prepaid</option>
-                    <option value="CARD" className="bg-surface">Card Paid</option>
+                    <option value="BKASH" className="bg-surface">bKash</option>
+                    <option value="NAGAD" className="bg-surface">Nagad</option>
+                    <option value="ROCKET" className="bg-surface">Rocket (DBBL)</option>
+                    <option value="UPAY" className="bg-surface">Upay</option>
+                    <option value="CARD" className="bg-surface">Visa / Mastercard</option>
+                    <option value="BANK_TRANSFER" className="bg-surface">Bank / SSLCommerz</option>
+                    <option value="STRIPE_PAYPAL" className="bg-surface">Stripe / PayPal</option>
                   </select>
                 </div>
                 <div className="grid grid-cols-3 gap-2.5">

@@ -13,6 +13,7 @@ import {
   Users,
   BarChart3,
   Send,
+  Cloud,
   Settings,
   Store,
   Search,
@@ -54,6 +55,7 @@ const NAV_ITEMS = [
   { href: "/dashboard/customers", label: "CRM & Risk Shield", icon: Users },
   { href: "/dashboard/analytics", label: "Profit & ROAS", icon: BarChart3 },
   { href: "/dashboard/automations", label: "DM Automations", icon: Send },
+  { href: "/dashboard/cloud", label: "Cloud Vault", icon: Cloud, badge: "25GB" },
   { href: "/dashboard/settings", label: "Store & Billing", icon: Settings },
 ];
 
@@ -251,8 +253,8 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Topbar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 sm:gap-3 border-b border-white/10 bg-canvas/75 px-3 py-3 backdrop-blur-xl sm:px-6">
+        {/* Topbar — Animated Logo Always Visible Top-Left on Tablet/Mobile */}
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 sm:gap-3 border-b border-white/10 bg-canvas/80 px-3 py-3 backdrop-blur-xl sm:px-6">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
@@ -262,9 +264,13 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
               <Menu className="h-4 w-4" />
             </button>
 
+            <Link href="/dashboard" className="lg:hidden shrink-0">
+              <BrandLogo compact />
+            </Link>
+
             <button
               onClick={() => setCmdOpen(true)}
-              className="flex items-center gap-2 rounded-xl border border-white/10 bg-surface/70 px-3 py-2 text-xs text-muted hover:border-jade/40 hover:text-ink transition-colors w-36 xs:w-44 sm:w-64 md:w-72"
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-surface/70 px-3 py-2 text-xs text-muted hover:border-jade/40 hover:text-ink transition-colors w-32 sm:w-56 md:w-72"
             >
               <Search className="h-3.5 w-3.5 text-jade shrink-0" />
               <span className="truncate flex-1 text-left">Search or AI...</span>
@@ -289,7 +295,7 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1600px] flex-1 p-3.5 sm:p-6 lg:p-7 pb-28 lg:pb-24">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 p-3.5 sm:p-6 lg:p-7 pb-44 md:pb-28">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 10 }}
@@ -301,8 +307,8 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
         </main>
       </div>
 
-      {/* Mobile & Tablet Floating Bottom Navigation Dock */}
-      <nav className="no-print fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-canvas/90 px-2 py-2 backdrop-blur-2xl lg:hidden">
+      {/* Mobile Floating Bottom Navigation Dock (phones only — zero tablet/desktop overlap) */}
+      <nav className="no-print fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-canvas/92 px-2 py-2 backdrop-blur-2xl md:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
           {MOBILE_TABS.map((t) => {
             const Icon = t.icon;

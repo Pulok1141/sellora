@@ -15,21 +15,38 @@ model Workspace {
   currency             String            @default("BDT")
   currencySymbol       String            @default("৳")
   defaultShippingCents Int               @default(12000)
-  brandColor           String            @default("#14F1C9")
-  whatsappPhone        String            @default("+15550192834")
-  instagramHandle      String            @default("@lumina.atelier")
-  invoiceFooter        String            @default("Thank you for shopping with us! Track your parcel live anytime.")
+  brandColor           String            @default("#A855F7")
+  whatsappPhone        String            @default("+8801711002233")
+  instagramHandle      String            @default("@mahmudul.hasan.pulok")
+  invoiceFooter        String            @default("Thank you for choosing Mahmudul Hasan Pulok! Scan or open your tracking link anytime for live delivery updates.")
   plan                 String            @default("GROWTH")
   monthlyOrderLimit    Int               @default(2000)
+
+  // All Payment Gateways Config
+  bkashNumber          String            @default("01711-002233 (Merchant)")
+  nagadNumber          String            @default("01811-002233 (Merchant)")
+  rocketNumber         String            @default("01711-002233-4")
+  upayNumber           String            @default("01911-002233")
+  bankAccountInfo      String            @default("City Bank PLC · A/C 1403928172001 · Branch: Gulshan")
+  enabledPayments      String            @default("COD,BKASH,NAGAD,ROCKET,UPAY,CARD,BANK_TRANSFER,STRIPE_PAYPAL")
+
+  // Free High-Capacity Cloud Storage Config
+  cloudProvider        String            @default("NUVIO_FREE_CLOUD")
+  cloudEndpoint        String            @default("")
+  cloudBucket          String            @default("nuvio-cloud-vault")
+  cloudQuotaMb         Int               @default(25600)
+
   createdAt            DateTime          @default(now())
   updatedAt            DateTime          @updatedAt
 
-  users     User[]
-  products  Product[]
-  customers Customer[]
-  orders    Order[]
-  expenses  Expense[]
-  templates MessageTemplate[]
+  users        User[]
+  products     Product[]
+  customers    Customer[]
+  orders       Order[]
+  expenses     Expense[]
+  templates    MessageTemplate[]
+  cloudFiles   CloudFile[]
+  cloudBackups CloudBackup[]
 }
 
 model User {
@@ -55,7 +72,7 @@ model Product {
   priceCents        Int
   stock             Int         @default(0)
   lowStockThreshold Int         @default(6)
-  accentHex         String      @default("#14F1C9")
+  accentHex         String      @default("#A855F7")
   imageUrl          String      @default("")
   description       String      @default("")
   isActive          Boolean     @default(true)
@@ -94,32 +111,33 @@ model Customer {
 }
 
 model Order {
-  id              String       @id @default(cuid())
-  workspaceId     String
-  workspace       Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  orderCode       String       @unique
-  customerId      String?
-  customer        Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  customerName    String
-  customerPhone   String
-  shippingAddress String
-  channel         String       @default("WHATSAPP")
-  status          String       @default("PENDING")
-  paymentMethod   String       @default("COD")
-  paymentStatus   String       @default("UNPAID")
-  subtotalCents   Int
-  shippingCents   Int          @default(0)
-  discountCents   Int          @default(0)
-  totalCents      Int
-  costTotalCents  Int
-  profitCents     Int
-  courierName     String       @default("Express Courier")
-  trackingNumber  String       @default("")
-  sourceMessage   String?
-  notes           String       @default("")
-  stockDeducted   Boolean      @default(true)
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  id               String       @id @default(cuid())
+  workspaceId      String
+  workspace        Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  orderCode        String       @unique
+  customerId       String?
+  customer         Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName     String
+  customerPhone    String
+  shippingAddress  String
+  channel          String       @default("WHATSAPP")
+  status           String       @default("PENDING")
+  paymentMethod    String       @default("COD")
+  paymentStatus    String       @default("UNPAID")
+  paymentReference String       @default("")
+  subtotalCents    Int
+  shippingCents    Int          @default(0)
+  discountCents    Int          @default(0)
+  totalCents       Int
+  costTotalCents   Int
+  profitCents      Int
+  courierName      String       @default("Express Courier")
+  trackingNumber   String       @default("")
+  sourceMessage    String?
+  notes            String       @default("")
+  stockDeducted    Boolean      @default(true)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
 
   items  OrderItem[]
   events OrderEvent[]
@@ -180,6 +198,37 @@ model MessageTemplate {
   usageCount  Int       @default(0)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+
+  @@index([workspaceId])
+}
+
+model CloudFile {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name        String
+  mimeType    String
+  sizeBytes   Int
+  category    String    @default("MEDIA")
+  provider    String    @default("NUVIO_FREE_CLOUD")
+  url         String
+  uploadedBy  String    @default("Mahmudul Hasan Pulok")
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId])
+}
+
+model CloudBackup {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  label       String
+  provider    String    @default("NUVIO_FREE_CLOUD")
+  recordCount Int
+  sizeBytes   Int
+  snapshot    String
+  createdBy   String    @default("Mahmudul Hasan Pulok")
+  createdAt   DateTime  @default(now())
 
   @@index([workspaceId])
 }

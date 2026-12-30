@@ -69,7 +69,9 @@ export default function AiParserPage() {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [shippingAddress, setShippingAddress] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"COD" | "PREPAID" | "CARD" | "BANK_TRANSFER">("COD");
+  const [paymentMethod, setPaymentMethod] = useState<
+    "COD" | "BKASH" | "NAGAD" | "ROCKET" | "UPAY" | "PREPAID" | "CARD" | "BANK_TRANSFER" | "STRIPE_PAYPAL"
+  >("COD");
   const [paymentStatus, setPaymentStatus] = useState<"UNPAID" | "PAID">("UNPAID");
   const [notes, setNotes] = useState("");
   const [items, setItems] = useState<ParsedOrderItem[]>([]);
@@ -445,9 +447,14 @@ export default function AiParserPage() {
                       className="mt-1 w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 text-xs text-ink"
                     >
                       <option value="COD" className="bg-surface">Cash on Delivery (COD)</option>
+                      <option value="BKASH" className="bg-surface">bKash</option>
+                      <option value="NAGAD" className="bg-surface">Nagad</option>
+                      <option value="ROCKET" className="bg-surface">Rocket (DBBL)</option>
+                      <option value="UPAY" className="bg-surface">Upay</option>
                       <option value="PREPAID" className="bg-surface">Prepaid / Wallet</option>
-                      <option value="CARD" className="bg-surface">Card</option>
-                      <option value="BANK_TRANSFER" className="bg-surface">Bank Transfer</option>
+                      <option value="CARD" className="bg-surface">Visa / Mastercard</option>
+                      <option value="BANK_TRANSFER" className="bg-surface">Bank / SSLCommerz</option>
+                      <option value="STRIPE_PAYPAL" className="bg-surface">Stripe / PayPal</option>
                     </select>
                   </div>
                   <div>

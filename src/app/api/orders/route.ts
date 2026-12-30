@@ -22,8 +22,11 @@ const createOrderSchema = z.object({
   status: z
     .enum(["PENDING", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "RETURNED", "CANCELLED"])
     .default("PENDING"),
-  paymentMethod: z.enum(["COD", "PREPAID", "CARD", "BANK_TRANSFER"]).default("COD"),
+  paymentMethod: z
+    .enum(["COD", "BKASH", "NAGAD", "ROCKET", "UPAY", "PREPAID", "CARD", "BANK_TRANSFER", "STRIPE_PAYPAL"])
+    .default("COD"),
   paymentStatus: z.enum(["UNPAID", "PARTIAL", "PAID"]).default("UNPAID"),
+  paymentReference: z.string().max(120).default(""),
   shippingCents: z.number().int().min(0).default(12000),
   discountCents: z.number().int().min(0).default(0),
   courierName: z.string().max(80).default("Express Courier"),
@@ -198,6 +201,7 @@ export async function POST(request: Request) {
           status: d.status,
           paymentMethod: d.paymentMethod,
           paymentStatus: d.paymentStatus,
+          paymentReference: d.paymentReference,
           subtotalCents,
           shippingCents: d.shippingCents,
           discountCents: d.discountCents,

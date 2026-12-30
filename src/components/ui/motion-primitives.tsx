@@ -99,6 +99,10 @@ export function SpotlightCard({
     >
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
         style={{
           opacity: pos.active ? 1 : 0,

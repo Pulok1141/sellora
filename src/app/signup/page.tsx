@@ -40,8 +40,13 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center px-4 py-16">
       <AuroraBackdrop />
+      <div className="fixed left-4 top-4 z-40 sm:left-8 sm:top-6">
+        <Link href="/">
+          <BrandLogo />
+        </Link>
+      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.97 }}
