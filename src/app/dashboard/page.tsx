@@ -148,57 +148,57 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Royal Velvet Executive Banner */}
+      {/* Royal Velvet Executive Banner — Adaptive Dark & Light */}
       <SpotlightCard
         hoverLift={false}
-        className="border-white/15 bg-gradient-to-r from-[#170E24]/95 via-[#0E0A14]/95 to-[#250A15]/90 p-5 sm:p-6"
+        className="border-jade/20 bg-gradient-to-r from-[#F4ECFF] via-[#FFFFFF] to-[#FCEEF3] dark:from-[#170E24]/95 dark:via-[#0E0A14]/95 dark:to-[#250A15]/90 p-5 sm:p-6"
         glowColor="rgba(183, 132, 247, 0.18)"
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1">
+            <div className="inline-flex items-center gap-2 rounded-full border border-jade/25 bg-surface/75 px-3 py-1">
               <span className="inline-flex h-2 w-2 rounded-full bg-jade animate-pulse" />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
                 Live Operations Pulse · Royal Edition
               </span>
             </div>
-            <h1 className="font-display text-2xl font-bold text-white sm:text-3xl tracking-tight">
+            <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl tracking-tight">
               {data.workspace.name}{" "}
               <span className="text-gradient-aurora">Command Center</span>
             </h1>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link
                 href="/dashboard/cloud"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-purple-100 hover:border-jade/60 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-jade/20 bg-surface/80 px-3 py-1 text-[11px] font-semibold text-ink hover:border-jade/60 transition-colors"
               >
                 <Cloud className="h-3 w-3 text-jade" /> Free Cloud Vault (25 GB)
               </Link>
               <Link
                 href="/dashboard/settings"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-purple-100 hover:border-coral/60 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-coral/25 bg-surface/80 px-3 py-1 text-[11px] font-semibold text-ink hover:border-coral/60 transition-colors"
               >
                 <Wallet className="h-3 w-3 text-coral" /> 8 Payment Gateways Active
               </Link>
               <Link
                 href={`/s/${data.workspace.slug}`}
                 target="_blank"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-purple-100 hover:border-white/50 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-surface/80 px-3 py-1 text-[11px] font-semibold text-ink hover:border-jade/50 transition-colors"
               >
-                <Store className="h-3 w-3 text-white" /> Live Boutique
+                <Store className="h-3 w-3 text-jade" /> Live Boutique
               </Link>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Animated Range Pills */}
-            <div className="inline-flex rounded-xl border border-white/15 bg-black/40 p-1">
+            <div className="inline-flex rounded-xl border border-jade/20 bg-surface/80 p-1">
               {([7, 30, 90] as const).map((d) => (
                 <button
                   key={d}
                   onClick={() => setRange(d)}
                   className={cn(
                     "relative rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors",
-                    range === d ? "text-white" : "text-muted hover:text-white"
+                    range === d ? "text-white" : "text-muted hover:text-ink"
                   )}
                 >
                   {range === d && (

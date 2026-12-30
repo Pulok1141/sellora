@@ -4,63 +4,17 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
 
-export type PaletteId = "imperial" | "crimson" | "porcelain" | "aurora" | "cobalt";
-
-export const PALETTES: Array<{
-  id: PaletteId;
-  name: string;
-  subtitle: string;
-  mode: "dark" | "light";
-  swatches: [string, string, string, string];
-}> = [
-  {
-    id: "imperial",
-    name: "Imperial Velvet",
-    subtitle: "Royal Purple · Black · Maroon · White",
-    mode: "dark",
-    swatches: ["#8B2FC9", "#09070C", "#881337", "#FFFFFF"],
-  },
-  {
-    id: "crimson",
-    name: "Crimson Noir",
-    subtitle: "Maroon · Pitch Black · Violet · White",
-    mode: "dark",
-    swatches: ["#BE123C", "#080306", "#C084FC", "#FFFFFF"],
-  },
-  {
-    id: "porcelain",
-    name: "Royal Porcelain",
-    subtitle: "Pure White · Purple · Maroon",
-    mode: "light",
-    swatches: ["#FFFFFF", "#7E22CE", "#9F1239", "#120A1A"],
-  },
-  {
-    id: "aurora",
-    name: "Aurora Obsidian",
-    subtitle: "Jade · Obsidian · Coral",
-    mode: "dark",
-    swatches: ["#14F1C9", "#050A0E", "#FF6B4A", "#FFB84D"],
-  },
-  {
-    id: "cobalt",
-    name: "Midnight Sapphire",
-    subtitle: "Azure · Violet · Deep Navy",
-    mode: "dark",
-    swatches: ["#38BDF8", "#040A18", "#A855F7", "#FFFFFF"],
-  },
-];
+export type ThemeMode = "dark" | "light";
 
 interface ThemeContextValue {
-  palette: PaletteId;
-  theme: "dark" | "light";
-  setPalette: (id: PaletteId) => void;
+  theme: ThemeMode;
+  setTheme: (mode: ThemeMode) => void;
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  palette: "imperial",
   theme: "dark",
-  setPalette: () => {},
+  setTheme: () => {},
   toggleTheme: () => {},
 });
 
@@ -68,22 +22,21 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-function applyPaletteToDom(id: PaletteId) {
-  const meta = PALETTES.find((p) => p.id === id) || PALETTES[0];
-  document.documentElement.setAttribute("data-palette", meta.id);
-  document.documentElement.classList.toggle("dark", meta.mode === "dark");
+function applyThemeToDom(mode: ThemeMode) {
+  document.documentElement.setAttribute("data-palette", mode);
+  document.documentElement.classList.toggle("dark", mode === "dark");
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [palette, setPaletteState] = useState<PaletteId>("imperial");
+  const [theme, setThemeState] = useState<ThemeMode>("dark");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("nuvio_palette_v2") as PaletteId | null;
-    if (saved && PALETTES.some((p) => p.id === saved)) {
-      setPaletteState(saved);
-      applyPaletteToDom(saved);
+    const saved = window.localStorage.getItem("nuvio_theme_mode") as ThemeMode | null;
+    if (saved === "light" || saved === "dark") {
+      setThemeState(saved);
+      applyThemeToDom(saved);
     } else {
-      applyPaletteToDom("imperial");
+      applyThemeToDom("dark");
     }
 
     if ("serviceWorker" in navigator) {
@@ -91,22 +44,18 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const setPalette = (id: PaletteId) => {
-    setPaletteState(id);
-    window.localStorage.setItem("nuvio_palette_v2", id);
-    applyPaletteToDom(id);
+  const setTheme = (mode: ThemeMode) => {
+    setThemeState(mode);
+    window.localStorage.setItem("nuvio_theme_mode", mode);
+    applyThemeToDom(mode);
   };
 
-  const theme: "dark" | "light" =
-    PALETTES.find((p) => p.id === palette)?.mode ?? "dark";
-
   const toggleTheme = () => {
-    const next: PaletteId = theme === "dark" ? "porcelain" : "imperial";
-    setPalette(next);
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
-    <ThemeContext.Provider value={{ palette, theme, setPalette, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
         {children}
         <Toaster
@@ -115,10 +64,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
           toastOptions={{
             style: {
               background:
-                theme === "dark" ? "rgba(22, 11, 34, 0.95)" : "rgba(255, 255, 255, 0.96)",
-              border: "1px solid rgba(192, 132, 252, 0.35)",
+                theme === "dark" ? "rgba(20, 14, 28, 0.96)" : "rgba(255, 255, 255, 0.97)",
+              border:
+                theme === "dark"
+                  ? "1px solid rgba(183, 132, 247, 0.32)"
+                  : "1px solid rgba(107, 33, 168, 0.22)",
               backdropFilter: "blur(16px)",
-              color: theme === "dark" ? "#FFFDFF" : "#120A1A",
+              color: theme === "dark" ? "#FCFAFF" : "#120C18",
             },
           }}
         />

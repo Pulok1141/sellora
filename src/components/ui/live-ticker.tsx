@@ -42,10 +42,10 @@ export function LiveCommerceTicker({
               className={cn(
                 "h-1.5 w-1.5 rounded-full",
                 item.tone === "maroon"
-                  ? "bg-[#BE244A]"
+                  ? "bg-coral"
                   : item.tone === "white"
-                  ? "bg-white"
-                  : "bg-[#B784F7]"
+                  ? "bg-ink"
+                  : "bg-jade"
               )}
             />
             <span className="text-muted font-medium">{item.label}</span>

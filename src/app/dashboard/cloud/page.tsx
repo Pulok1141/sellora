@@ -425,9 +425,9 @@ export default function CloudVaultPage() {
         </div>
       </div>
 
-      {/* Live Connected Database Status Panel */}
+      {/* Live Connected Database Status Panel — Adaptive Dark & Light */}
       {health && (
-        <SpotlightCard hoverLift={false} className="border-white/15 bg-gradient-to-r from-[#170E24]/95 via-[#0E0A14]/95 to-[#250A15]/90 p-5">
+        <SpotlightCard hoverLift={false} className="border-jade/20 bg-gradient-to-r from-[#F4ECFF] via-[#FFFFFF] to-[#FCEEF3] dark:from-[#170E24]/95 dark:via-[#0E0A14]/95 dark:to-[#250A15]/90 p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -435,10 +435,10 @@ export default function CloudVaultPage() {
                   <span className="h-2 w-2 rounded-full bg-jade animate-pulse" />
                   DATABASE {health.status}
                 </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-purple-200">
+                <span className="rounded-full border border-jade/20 bg-surface/80 px-2.5 py-0.5 font-mono text-[10px] text-jade">
                   {health.engine} · {health.dbLatencyMs}ms ping
                 </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-muted">
+                <span className="rounded-full border border-ink/10 bg-surface/80 px-2.5 py-0.5 font-mono text-[10px] text-muted">
                   {health.environment}
                 </span>
               </div>
