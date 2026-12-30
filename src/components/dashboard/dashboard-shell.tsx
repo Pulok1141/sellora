@@ -192,8 +192,20 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
         </nav>
       </div>
 
-      {/* Bottom Install + User Card */}
-      <div className="mt-5 space-y-3 border-t border-white/10 pt-3">
+      {/* Bottom Cloud Status + Install + User Card */}
+      <div className="mt-5 space-y-2.5 border-t border-white/10 pt-3">
+        <Link
+          href="/dashboard/cloud"
+          onClick={() => setMobileOpen(false)}
+          className="flex items-center justify-between rounded-xl border border-white/10 bg-canvas/65 px-3 py-2 text-[11px] hover:border-jade/40 transition-colors"
+        >
+          <span className="flex items-center gap-2 font-semibold text-ink">
+            <span className="h-2 w-2 rounded-full bg-jade animate-pulse" />
+            DB & Cloud Synced
+          </span>
+          <span className="font-mono text-[10px] text-jade">25 GB</span>
+        </Link>
+
         <InstallAppButton variant="full" />
 
         <div className="flex items-center justify-between gap-2 rounded-xl bg-surface/60 p-2.5">

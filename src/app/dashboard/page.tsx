@@ -36,6 +36,7 @@ import {
   StaggerItem,
   MagneticButton,
 } from "@/components/ui/motion-primitives";
+import { LiveCommerceTicker } from "@/components/ui/live-ticker";
 import { CHANNEL_CONFIG, STATUS_CONFIG, cn, formatMoney } from "@/lib/format";
 
 interface DashboardData {
@@ -221,6 +222,31 @@ export default function DashboardPage() {
           </div>
         </div>
       </SpotlightCard>
+
+      {/* Running Live Operations Telemetry Ticker */}
+      <LiveCommerceTicker
+        items={[
+          { label: "Database", value: "CONNECTED · LIVE", tone: "purple" },
+          { label: "Cloud Vault", value: "25 GB FREE ACTIVE", tone: "white" },
+          { label: "30D Revenue", value: formatMoney(k.grossRevenueCents, sym), tone: "purple" },
+          { label: "True Net Profit", value: formatMoney(k.netProfitCents, sym), tone: "white" },
+          { label: "Ad ROAS", value: `${k.roas}x`, tone: "maroon" },
+          { label: "COD Shield", value: `${k.deliverySuccessRate}% Delivered`, tone: "purple" },
+          { label: "Payments", value: "bKash · Nagad · Rocket · Card · COD", tone: "maroon" },
+          ...(data.recentOrders[0]
+            ? [
+                {
+                  label: `Latest ${data.recentOrders[0].orderCode}`,
+                  value: `${data.recentOrders[0].customerName} · ${formatMoney(
+                    data.recentOrders[0].totalCents,
+                    sym
+                  )}`,
+                  tone: "white" as const,
+                },
+              ]
+            : []),
+        ]}
+      />
 
       {/* Top 4 Animated KPI Spotlight Cards */}
       <StaggerContainer className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

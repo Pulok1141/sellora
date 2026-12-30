@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BrainCircuit,
@@ -74,6 +74,20 @@ const ORBIT_NODES = [
 
 export function RoyalMotionShowcase() {
   const [selectedId, setSelectedId] = useState<string>("ai");
+  const [autoCycle, setAutoCycle] = useState(true);
+
+  // Continuous running auto-cycle showcase (pauses gracefully when user clicks a node)
+  useEffect(() => {
+    if (!autoCycle) return;
+    const timer = setInterval(() => {
+      setSelectedId((prev) => {
+        const idx = ORBIT_NODES.findIndex((n) => n.id === prev);
+        return ORBIT_NODES[(idx + 1) % ORBIT_NODES.length].id;
+      });
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [autoCycle]);
+
   const active = ORBIT_NODES.find((n) => n.id === selectedId) || ORBIT_NODES[0];
   const ActiveIcon = active.icon;
 
@@ -82,44 +96,95 @@ export function RoyalMotionShowcase() {
       <SpotlightCard
         hoverLift={false}
         className="overflow-hidden border-white/15 bg-gradient-to-br from-[#140B1F]/95 via-[#09070C]/95 to-[#220813]/90 p-6 sm:p-10"
-        glowColor="rgba(192, 132, 252, 0.24)"
+        glowColor="rgba(183, 132, 247, 0.22)"
       >
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Interactive Orbital Engine Animation */}
+          {/* Interactive Orbital Engine with Continuous Running Energy Beams */}
           <div className="lg:col-span-6 flex items-center justify-center py-4">
-            <div className="relative flex h-[310px] w-[310px] sm:h-[370px] sm:w-[370px] items-center justify-center">
-              {/* Outer Pulsing Royal Ring */}
+            <div className="relative flex h-[320px] w-[320px] sm:h-[380px] sm:w-[380px] items-center justify-center">
+              {/* Running SVG Energy Spokes with Traveling Photon Pulses */}
+              <svg
+                viewBox="0 0 380 380"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="spokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#B784F7" />
+                    <stop offset="50%" stopColor="#FFFFFF" />
+                    <stop offset="100%" stopColor="#9B1C3A" />
+                  </linearGradient>
+                </defs>
+                {ORBIT_NODES.map((node, i) => {
+                  const rad = (node.angle * Math.PI) / 180;
+                  const x2 = 190 + Math.cos(rad) * 130;
+                  const y2 = 190 + Math.sin(rad) * 130;
+                  const isActive = node.id === selectedId;
+                  return (
+                    <g key={node.id}>
+                      <line
+                        x1="190"
+                        y1="190"
+                        x2={x2}
+                        y2={y2}
+                        stroke={isActive ? "rgba(255,255,255,0.4)" : "rgba(183,132,247,0.16)"}
+                        strokeWidth={isActive ? "1.8" : "1"}
+                      />
+                      <motion.line
+                        x1="190"
+                        y1="190"
+                        x2={x2}
+                        y2={y2}
+                        stroke="url(#spokeGrad)"
+                        strokeWidth={isActive ? "2.6" : "1.8"}
+                        strokeLinecap="round"
+                        strokeDasharray="16 120"
+                        animate={{ strokeDashoffset: [136, 0] }}
+                        transition={{
+                          duration: 2.2,
+                          repeat: Infinity,
+                          ease: "linear",
+                          delay: i * 0.32,
+                        }}
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {/* Outer Running Royal Ring */}
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-2 rounded-full border border-dashed border-purple-400/35"
+                transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-2 rounded-full border border-dashed border-purple-300/35"
               />
-              {/* Middle Counter-Rotating Maroon Ring */}
+              {/* Middle Counter-Rotating Velvet Maroon Ring */}
               <motion.div
                 animate={{ rotate: -360 }}
-                transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-12 rounded-full border border-rose-500/40"
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-12 rounded-full border border-[#9B1C3A]/60"
               />
-              {/* Glowing Radial Core Aura */}
+              {/* Breathing Radial Core Aura */}
               <motion.div
-                animate={{ scale: [1, 1.14, 1], opacity: [0.45, 0.75, 0.45] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute h-40 w-40 rounded-full bg-gradient-to-tr from-[#9333EA]/40 via-[#9F1239]/40 to-white/20 blur-2xl"
+                animate={{ scale: [1, 1.18, 1], opacity: [0.42, 0.78, 0.42] }}
+                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute h-40 w-40 rounded-full bg-gradient-to-tr from-[#6B21A8]/45 via-[#881337]/45 to-white/20 blur-2xl"
               />
 
               {/* Central Prism Core */}
               <motion.div
-                whileHover={{ scale: 1.07 }}
-                className="relative z-20 flex h-28 w-28 sm:h-32 sm:w-32 flex-col items-center justify-center rounded-3xl border border-white/30 bg-gradient-to-br from-[#1B0D2B] via-[#0B0512] to-[#32081A] shadow-[0_0_55px_-8px_rgba(168,85,247,0.65)] text-center p-3"
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                className="relative z-20 flex h-28 w-28 sm:h-32 sm:w-32 flex-col items-center justify-center rounded-3xl border border-white/30 bg-gradient-to-br from-[#1B0D2B] via-[#0B0512] to-[#32081A] shadow-[0_0_55px_-8px_rgba(183,132,247,0.65)] text-center p-3"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7E22CE] to-[#881337] text-white shadow-lg">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white shadow-lg border border-white/20">
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <span className="mt-2 font-display text-xs font-bold text-white">
                   NUVIO CORE
                 </span>
-                <span className="font-mono text-[9px] text-purple-200/80">
-                  LIVE SYNC
+                <span className="font-mono text-[9px] text-purple-200/85">
+                  RUNNING LIVE
                 </span>
               </motion.div>
 
@@ -135,16 +200,19 @@ export function RoyalMotionShowcase() {
                 return (
                   <motion.button
                     key={node.id}
-                    onClick={() => setSelectedId(node.id)}
+                    onClick={() => {
+                      setAutoCycle(false);
+                      setSelectedId(node.id);
+                    }}
                     initial={{ opacity: 0, scale: 0.7 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     animate={{
-                      y: [y - 4, y + 4, y - 4],
+                      y: [y - 5, y + 5, y - 5],
                     }}
                     transition={{
                       y: {
-                        duration: 3.4 + idx * 0.35,
+                        duration: 3 + idx * 0.3,
                         repeat: Infinity,
                         ease: "easeInOut",
                       },
@@ -153,8 +221,8 @@ export function RoyalMotionShowcase() {
                     className={cn(
                       "absolute z-30 flex flex-col items-center gap-1 rounded-2xl border px-3 py-2 backdrop-blur-xl transition-all cursor-pointer",
                       isSelected
-                        ? "border-white bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white scale-110 shadow-[0_0_28px_-4px_rgba(183,132,247,0.75)]"
-                        : "border-white/15 bg-[#120A1C]/90 text-purple-100 hover:border-purple-400/60"
+                        ? "border-white bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white scale-110 shadow-[0_0_28px_-4px_rgba(183,132,247,0.8)]"
+                        : "border-white/15 bg-[#120A1C]/92 text-purple-100 hover:border-purple-300/60"
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -170,8 +238,8 @@ export function RoyalMotionShowcase() {
           {/* Right Live Telemetry Inspector */}
           <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white">
-              <span className="h-2 w-2 rounded-full bg-[#C084FC] animate-pulse" />
-              <span>Interactive Animated Commerce Architecture</span>
+              <span className="h-2 w-2 rounded-full bg-[#B784F7] animate-pulse" />
+              <span>Continuous Live Commerce Engine</span>
             </div>
 
             <h2 className="font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
@@ -180,22 +248,22 @@ export function RoyalMotionShowcase() {
             </h2>
 
             <p className="text-sm leading-relaxed text-muted">
-              Click any orbiting module on the left to inspect how Nuvio OS connects social chats, Bangladeshi & global payments, AI intelligence, and high-capacity cloud backups into one luxury operating system.
+              Watch live data packets flow across your AI Co-Pilot, 8 payment gateways, 25 GB free cloud vault, and parcel tracking—or click any orbiting module to inspect it directly.
             </p>
 
             {/* Animated Active Node Card */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
-                initial={{ opacity: 0, x: 14 }}
+                initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -14 }}
+                exit={{ opacity: 0, x: -16 }}
                 transition={{ type: "spring", stiffness: 320, damping: 26 }}
                 className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#1C0E2E]/90 to-[#2D0819]/80 p-5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white shadow-lg">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white shadow-lg border border-white/20">
                       <ActiveIcon className="h-5 w-5" />
                     </div>
                     <div>
@@ -206,7 +274,7 @@ export function RoyalMotionShowcase() {
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[10px] font-bold text-white">
-                    <CheckCircle2 className="h-3 w-3 text-[#C084FC]" />
+                    <CheckCircle2 className="h-3 w-3 text-[#B784F7]" />
                     {active.pill}
                   </span>
                 </div>
@@ -221,7 +289,10 @@ export function RoyalMotionShowcase() {
               {ORBIT_NODES.map((n) => (
                 <button
                   key={n.id}
-                  onClick={() => setSelectedId(n.id)}
+                  onClick={() => {
+                    setAutoCycle(false);
+                    setSelectedId(n.id);
+                  }}
                   className={cn(
                     "rounded-full border px-3 py-1 text-[11px] font-semibold transition-all",
                     n.id === selectedId

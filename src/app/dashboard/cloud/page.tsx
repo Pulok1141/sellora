@@ -18,6 +18,9 @@ import {
   FileText,
   Loader2,
   Database,
+  Activity,
+  RotateCcw,
+  Wifi,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -84,7 +87,22 @@ export default function CloudVaultPage() {
   const [cloudProvider, setCloudProvider] = useState("NUVIO_FREE_CLOUD");
   const [cloudEndpoint, setCloudEndpoint] = useState("");
   const [cloudBucket, setCloudBucket] = useState("nuvio-cloud-vault");
+  const [cloudApiKey, setCloudApiKey] = useState("");
   const [savingCloud, setSavingCloud] = useState(false);
+  const [testingCloud, setTestingCloud] = useState(false);
+  const [restoringId, setRestoringId] = useState<string | null>(null);
+
+  // Live DB Health Telemetry
+  const [health, setHealth] = useState<{
+    status: string;
+    dbLatencyMs: number;
+    engine: string;
+    environment: string;
+    totalRecords: number;
+    tables: Record<string, number>;
+    checkedAt: string;
+  } | null>(null);
+  const [pingingDb, setPingingDb] = useState(false);
 
   // Upload & Backup states
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -101,12 +119,14 @@ export default function CloudVaultPage() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [cloudRes, teamRes] = await Promise.all([
+      const [cloudRes, teamRes, healthRes] = await Promise.all([
         fetch("/api/cloud/files"),
         fetch("/api/team"),
+        fetch("/api/system/health"),
       ]);
       const cloud = await cloudRes.json();
       const team = await teamRes.json();
+      const sys = await healthRes.json();
       if (cloud.files) setFiles(cloud.files);
       if (cloud.backups) setBackups(cloud.backups);
       if (cloud.storage) setStorage(cloud.storage);
@@ -119,12 +139,70 @@ export default function CloudVaultPage() {
         setUsers(team.users);
         setCurrentUserId(team.currentUserId || "");
       }
+      if (sys && sys.status) setHealth(sys);
     } catch {
       toast.error("Failed to load Cloud Vault");
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const pingDatabase = async () => {
+    setPingingDb(true);
+    try {
+      const res = await fetch("/api/system/health");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      setHealth(data);
+      toast.success(`Database Connected · ${data.dbLatencyMs}ms (${data.totalRecords} live rows)`);
+    } catch {
+      toast.error("Database ping failed");
+    } finally {
+      setPingingDb(false);
+    }
+  };
+
+  const testCloudProvider = async () => {
+    setTestingCloud(true);
+    try {
+      const res = await fetch("/api/cloud/test-connection", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          provider: cloudProvider,
+          endpoint: cloudEndpoint,
+          bucket: cloudBucket,
+          apiKey: cloudApiKey,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      toast.success(`${data.message} (${data.latencyMs}ms)`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Cloud test failed");
+    } finally {
+      setTestingCloud(false);
+    }
+  };
+
+  const restoreSnapshot = async (backupId: string) => {
+    setRestoringId(backupId);
+    try {
+      const res = await fetch("/api/cloud/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ backupId }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      toast.success(data.message);
+      loadAll();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Restore failed");
+    } finally {
+      setRestoringId(null);
+    }
+  };
 
   useEffect(() => {
     loadAll();
@@ -347,6 +425,39 @@ export default function CloudVaultPage() {
         </div>
       </div>
 
+      {/* Live Connected Database Status Panel */}
+      {health && (
+        <SpotlightCard hoverLift={false} className="border-white/15 bg-gradient-to-r from-[#170E24]/95 via-[#0E0A14]/95 to-[#250A15]/90 p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-jade/40 bg-jade/15 px-3 py-0.5 font-mono text-[10px] font-bold text-ink">
+                  <span className="h-2 w-2 rounded-full bg-jade animate-pulse" />
+                  DATABASE {health.status}
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-purple-200">
+                  {health.engine} · {health.dbLatencyMs}ms ping
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-muted">
+                  {health.environment}
+                </span>
+              </div>
+              <div className="text-xs text-muted">
+                Live Relational Tables Synced:{" "}
+                <strong className="text-ink font-mono">
+                  {health.tables.orders} Orders · {health.tables.products} Products · {health.tables.customers} Customers · {health.tables.users} Users · {health.tables.cloudFiles} Cloud Files
+                </strong>
+              </div>
+            </div>
+
+            <MagneticButton size="sm" variant="glass" onClick={pingDatabase} disabled={pingingDb}>
+              {pingingDb ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Activity className="h-3.5 w-3.5 text-jade" />}
+              <span>Ping Live Database</span>
+            </MagneticButton>
+          </div>
+        </SpotlightCard>
+      )}
+
       {/* High-Capacity Cloud Storage Telemetry Banner */}
       <SpotlightCard hoverLift={false} className="border-jade/30 p-5 sm:p-6">
         <div className="grid gap-6 lg:grid-cols-12 items-center">
@@ -496,12 +607,26 @@ export default function CloudVaultPage() {
                       {b.recordCount} records · {formatBytes(b.sizeBytes)} · by {b.createdBy}
                     </div>
                   </div>
-                  <a
-                    href={`/api/cloud/backups?downloadId=${b.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-jade/35 bg-jade/12 px-3 py-1.5 text-[11px] font-bold text-jade hover:bg-jade/20"
-                  >
-                    <Download className="h-3.5 w-3.5" /> Download JSON
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <button
+                      disabled={restoringId === b.id}
+                      onClick={() => restoreSnapshot(b.id)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-surface px-2.5 py-1.5 text-[11px] font-bold text-ink hover:border-jade/50"
+                    >
+                      {restoringId === b.id ? (
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                      ) : (
+                        <RotateCcw className="h-3 w-3 text-jade" />
+                      )}
+                      <span>Verify & Restore</span>
+                    </button>
+                    <a
+                      href={`/api/cloud/backups?downloadId=${b.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-jade/35 bg-jade/12 px-3 py-1.5 text-[11px] font-bold text-jade hover:bg-jade/20"
+                    >
+                      <Download className="h-3.5 w-3.5" /> JSON
+                    </a>
+                  </div>
                 </div>
               ))}
               {backups.length === 0 && (
@@ -642,13 +767,36 @@ export default function CloudVaultPage() {
                     }
                     className="w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 font-mono text-ink"
                   />
+                  {cloudProvider === "SUPABASE_FREE" && (
+                    <input
+                      type="password"
+                      value={cloudApiKey}
+                      onChange={(e) => setCloudApiKey(e.target.value)}
+                      placeholder="Optional: Supabase Public Anon Key"
+                      className="w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2 font-mono text-ink"
+                    />
+                  )}
                 </>
               )}
 
-              <MagneticButton type="submit" disabled={savingCloud} size="sm" variant="glass" className="w-full">
-                <CheckCircle2 className="h-3.5 w-3.5 text-jade" />
-                <span>{savingCloud ? "Saving..." : "Save Cloud Connector"}</span>
-              </MagneticButton>
+              <div className="grid grid-cols-2 gap-2">
+                <MagneticButton
+                  type="button"
+                  disabled={testingCloud}
+                  onClick={testCloudProvider}
+                  size="sm"
+                  variant="glass"
+                  className="w-full"
+                >
+                  {testingCloud ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wifi className="h-3.5 w-3.5 text-jade" />}
+                  <span>Test Connection</span>
+                </MagneticButton>
+
+                <MagneticButton type="submit" disabled={savingCloud} size="sm" className="w-full">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>{savingCloud ? "Saving..." : "Save Cloud"}</span>
+                </MagneticButton>
+              </div>
             </form>
           </SpotlightCard>
         </div>
