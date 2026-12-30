@@ -259,7 +259,7 @@ export default function PublicStorefrontPage() {
                 className={cn(
                   "rounded-full border px-4 py-1.5 text-xs font-bold transition-all",
                   category === cat
-                    ? "border-jade bg-jade text-[#041014]"
+                    ? "border-transparent bg-gradient-to-r from-[#6D28D9] to-[#881337] text-white"
                     : "border-white/10 bg-surface/70 text-muted hover:text-ink"
                 )}
               >
@@ -305,7 +305,7 @@ export default function PublicStorefrontPage() {
                       <span
                         className={cn(
                           "relative z-10 rounded-full bg-canvas/85 backdrop-blur-md px-2.5 py-0.5 font-mono text-[10px] font-bold border border-white/10",
-                          outOfStock ? "text-rose-400" : "text-jade"
+                          outOfStock ? "text-coral" : "text-jade"
                         )}
                       >
                         {outOfStock ? "Sold Out" : `${p.stock} left`}

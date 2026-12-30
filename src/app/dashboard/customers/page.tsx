@@ -245,7 +245,7 @@ export default function CustomersPage() {
                         <div
                           className={cn(
                             "font-mono text-sm font-bold",
-                            isHighRisk ? "text-coral" : "text-emerald-400"
+                            isHighRisk ? "text-coral" : "text-jade"
                           )}
                         >
                           {c.riskScore}/100

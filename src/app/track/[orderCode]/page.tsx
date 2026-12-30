@@ -181,7 +181,7 @@ export default function PublicTrackPage() {
                       className={cn(
                         "flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all",
                         reached
-                          ? "border-jade bg-jade text-[#041014] shadow-jade-glow"
+                          ? "border-transparent bg-gradient-to-br from-[#6D28D9] to-[#881337] text-white shadow-jade-glow"
                           : "border-white/15 bg-surface text-muted"
                       )}
                     >

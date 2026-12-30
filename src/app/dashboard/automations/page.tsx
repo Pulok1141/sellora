@@ -21,10 +21,10 @@ interface TemplateRecord {
 
 const CAT_BADGE: Record<string, string> = {
   CONFIRMATION: "bg-jade/15 text-jade border-jade/35",
-  SHIPPED: "bg-cyan-500/15 text-cyan-300 border-cyan-400/35",
+  SHIPPED: "bg-purple-500/15 text-purple-800 dark:text-purple-200 border-purple-400/35",
   COD_VERIFY: "bg-coral/15 text-coral border-coral/35",
-  ABANDONED: "bg-amberlux/15 text-amberlux border-amberlux/35",
-  VIP_PROMO: "bg-orchid/15 text-orchid border-orchid/35",
+  ABANDONED: "bg-ink/8 text-ink border-ink/20",
+  VIP_PROMO: "bg-jade/15 text-jade border-jade/35",
 };
 
 export default function AutomationsPage() {

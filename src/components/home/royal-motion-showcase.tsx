@@ -95,8 +95,8 @@ export function RoyalMotionShowcase() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <SpotlightCard
         hoverLift={false}
-        className="overflow-hidden border-white/15 bg-gradient-to-br from-[#140B1F]/95 via-[#09070C]/95 to-[#220813]/90 p-6 sm:p-10"
-        glowColor="rgba(183, 132, 247, 0.22)"
+        className="overflow-hidden border-jade/20 bg-gradient-to-br from-[#F4ECFF] via-[#FFFFFF] to-[#FCEEF3] dark:from-[#140B1F]/95 dark:via-[#09070C]/95 dark:to-[#220813]/90 p-6 sm:p-10"
+        glowColor="rgba(124, 58, 237, 0.16)"
       >
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Interactive Orbital Engine with Continuous Running Energy Beams */}
@@ -221,8 +221,8 @@ export function RoyalMotionShowcase() {
                     className={cn(
                       "absolute z-30 flex flex-col items-center gap-1 rounded-2xl border px-3 py-2 backdrop-blur-xl transition-all cursor-pointer",
                       isSelected
-                        ? "border-white bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white scale-110 shadow-[0_0_28px_-4px_rgba(183,132,247,0.8)]"
-                        : "border-white/15 bg-[#120A1C]/92 text-purple-100 hover:border-purple-300/60"
+                        ? "border-transparent bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white scale-110 shadow-[0_10px_28px_-6px_rgba(124,58,237,0.55)]"
+                        : "border-jade/25 bg-surface/95 text-ink hover:border-jade/60 shadow-sm"
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -237,12 +237,12 @@ export function RoyalMotionShowcase() {
 
           {/* Right Live Telemetry Inspector */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white">
-              <span className="h-2 w-2 rounded-full bg-[#B784F7] animate-pulse" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-jade/25 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-ink">
+              <span className="h-2 w-2 rounded-full bg-jade animate-pulse" />
               <span>Continuous Live Commerce Engine</span>
             </div>
 
-            <h2 className="font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
               Six Autonomous Engines Working In{" "}
               <span className="text-gradient-aurora">Perfect Harmony.</span>
             </h2>
@@ -259,7 +259,7 @@ export function RoyalMotionShowcase() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -16 }}
                 transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#1C0E2E]/90 to-[#2D0819]/80 p-5 space-y-3"
+                className="rounded-2xl border border-jade/25 bg-surface/90 dark:bg-gradient-to-br dark:from-[#1C0E2E]/90 dark:to-[#2D0819]/80 p-5 space-y-3 shadow-sm"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -267,18 +267,18 @@ export function RoyalMotionShowcase() {
                       <ActiveIcon className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="font-display text-lg font-bold text-white">
+                      <div className="font-display text-lg font-bold text-ink">
                         {active.label}
                       </div>
-                      <div className="font-mono text-xs text-purple-200">{active.stat}</div>
+                      <div className="font-mono text-xs text-jade font-semibold">{active.stat}</div>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[10px] font-bold text-white">
-                    <CheckCircle2 className="h-3 w-3 text-[#B784F7]" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-jade/30 bg-jade/12 px-3 py-1 font-mono text-[10px] font-bold text-ink">
+                    <CheckCircle2 className="h-3 w-3 text-jade" />
                     {active.pill}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm leading-relaxed text-purple-100/85">
+                <p className="text-xs sm:text-sm leading-relaxed text-muted">
                   {active.desc}
                 </p>
               </motion.div>
@@ -296,8 +296,8 @@ export function RoyalMotionShowcase() {
                   className={cn(
                     "rounded-full border px-3 py-1 text-[11px] font-semibold transition-all",
                     n.id === selectedId
-                      ? "border-white bg-white text-[#120A1A]"
-                      : "border-white/15 bg-white/5 text-purple-200 hover:border-purple-400/50"
+                      ? "border-transparent bg-gradient-to-r from-[#6B21A8] to-[#881337] text-white"
+                      : "border-jade/20 bg-surface/80 text-muted hover:text-ink hover:border-jade/50"
                   )}
                 >
                   {n.label}

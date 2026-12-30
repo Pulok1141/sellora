@@ -67,8 +67,8 @@ export default function InvoicePage() {
 
   if (!order) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#050A0E] text-white">
-        <p className="text-sm text-slate-400">Invoice not found or sign-in required.</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-canvas text-ink">
+        <p className="text-sm text-muted">Invoice not found or sign-in required.</p>
         <Link href="/dashboard/orders" className="text-xs font-bold text-jade hover:underline">
           Return to Orders
         </Link>
@@ -79,7 +79,7 @@ export default function InvoicePage() {
   const sym = order.workspace.currencySymbol || "৳";
 
   return (
-    <div className="min-h-screen bg-[#070D14] py-8 px-4">
+    <div className="min-h-screen bg-canvas py-8 px-4">
       {/* Action Toolbar (Hidden in Print) with Top-Left Animated Logo */}
       <div className="no-print mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-surface p-3">
         <div className="flex items-center gap-3">
@@ -100,8 +100,8 @@ export default function InvoicePage() {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
               mode === "invoice"
-                ? "bg-jade text-[#041014]"
-                : "border border-white/10 text-slate-300"
+                ? "bg-gradient-to-r from-[#6D28D9] to-[#881337] text-white"
+                : "border border-white/15 text-ink hover:border-jade/50"
             )}
           >
             <FileText className="h-3.5 w-3.5" /> Full Invoice
@@ -111,8 +111,8 @@ export default function InvoicePage() {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
               mode === "label"
-                ? "bg-amberlux text-[#041014]"
-                : "border border-white/10 text-slate-300"
+                ? "bg-gradient-to-r from-[#881337] to-[#6D28D9] text-white"
+                : "border border-white/15 text-ink hover:border-jade/50"
             )}
           >
             <Tag className="h-3.5 w-3.5" /> 4x6 Courier Slip

@@ -477,7 +477,7 @@ export default function AiCopilotPage() {
                             >
                               <div className="flex items-center gap-2 text-xs font-bold text-ink">
                                 {done ? (
-                                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                 ) : executingId === act.id ? (
                                   <Loader2 className="h-4 w-4 animate-spin text-jade shrink-0" />
                                 ) : (
@@ -668,7 +668,7 @@ export default function AiCopilotPage() {
                               >
                                 {fixed ? (
                                   <>
-                                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                                     <span>Fixed</span>
                                   </>
                                 ) : executingId === leak.id ? (

@@ -210,7 +210,7 @@ export function DashboardShell({ user, workspace, children }: ShellProps) {
 
         <div className="flex items-center justify-between gap-2 rounded-xl bg-surface/60 p-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-jade to-coral font-display text-xs font-bold text-[#041014]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#881337] font-display text-xs font-bold text-white">
               {user.name.slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0">

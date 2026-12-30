@@ -86,8 +86,8 @@ const FEATURES = [
     icon: ShieldAlert,
     title: "COD Fraud & Return Risk Shield",
     desc: "Scores every buyer from 0–100 based on delivery history so you catch serial returners before wasting courier fees.",
-    accent: "text-rose-400",
-    glow: "rgba(251, 113, 133, 0.2)",
+    accent: "text-coral",
+    glow: "rgba(159, 18, 57, 0.18)",
   },
   {
     icon: Store,
@@ -100,8 +100,8 @@ const FEATURES = [
     icon: FileText,
     title: "Branded Invoices & Live Tracking",
     desc: "1-click printable PDF invoices, thermal shipping slips, and live animated parcel tracking portals customers love.",
-    accent: "text-cyan-400",
-    glow: "rgba(56, 189, 248, 0.2)",
+    accent: "text-jade",
+    glow: "rgba(124, 58, 237, 0.18)",
   },
 ];
 
@@ -799,7 +799,7 @@ export default function LandingPage() {
                   <div className="flex items-center justify-between">
                     <h3 className="font-display text-lg font-bold text-ink">{tier.name}</h3>
                     {tier.featured && (
-                      <span className="rounded-full bg-gradient-to-r from-jade to-amberlux px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#041014]">
+                      <span className="rounded-full bg-gradient-to-r from-[#6D28D9] to-[#881337] px-2.5 py-0.5 text-[10px] font-bold uppercase text-white">
                         Most Popular
                       </span>
                     )}

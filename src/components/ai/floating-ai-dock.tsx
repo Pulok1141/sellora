@@ -250,13 +250,13 @@ export function FloatingAiDock() {
                             className={cn(
                               "flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-[11px] transition-all",
                               completed
-                                ? "border-emerald-400/30 bg-emerald-500/15 text-emerald-300"
+                                ? "border-emerald-600/35 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
                                 : "border-jade/30 bg-jade/10 text-ink hover:bg-jade/20"
                             )}
                           >
                             <div className="flex items-center gap-2">
                               {completed ? (
-                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               ) : executingId === act.id ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin text-jade shrink-0" />
                               ) : (

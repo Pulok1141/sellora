@@ -106,7 +106,7 @@ export function InstallAppButton({
         className={cn(
           "inline-flex items-center justify-center gap-2 font-bold transition-all cursor-pointer",
           installed
-            ? "rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-300"
+            ? "rounded-xl border border-emerald-600/35 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-800 dark:text-emerald-200"
             : variant === "hero"
             ? "rounded-2xl border border-jade/45 bg-jade/15 px-6 py-3.5 text-sm text-jade hover:bg-jade/25 shadow-jade-glow"
             : variant === "full"
@@ -190,9 +190,9 @@ export function InstallAppButton({
                       </div>
                     </div>
                     <div className="rounded-xl border border-jade/25 bg-jade/10 p-2.5">
-                      <Smartphone className="mx-auto h-4 w-4 text-cyan-400 mb-1" />
+                      <Smartphone className="mx-auto h-4 w-4 text-jade mb-1" />
                       <div className="font-bold text-ink">Multi-Screen</div>
-                      <div className="text-[10px] text-cyan-400">Mobile + PC</div>
+                      <div className="text-[10px] text-jade">Mobile + PC</div>
                     </div>
                   </div>
 
