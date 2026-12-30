@@ -150,18 +150,18 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Royal Velvet Executive Banner — Adaptive Dark & Light */}
+      {/* Executive Banner — Luminous Sky-Blue Light Mode & Royal Dark Mode */}
       <SpotlightCard
         hoverLift={false}
-        className="border-jade/20 bg-gradient-to-r from-[#F4ECFF] via-[#FFFFFF] to-[#FCEEF3] dark:from-[#170E24]/95 dark:via-[#0E0A14]/95 dark:to-[#250A15]/90 p-5 sm:p-6"
-        glowColor="rgba(183, 132, 247, 0.18)"
+        className="border-jade/25 bg-brand-banner p-5 sm:p-6"
+        glowColor={theme === "dark" ? "rgba(183, 132, 247, 0.18)" : "rgba(14, 165, 233, 0.18)"}
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-jade/25 bg-surface/75 px-3 py-1">
+            <div className="inline-flex items-center gap-2 rounded-full border border-jade/25 bg-surface/80 px-3 py-1">
               <span className="inline-flex h-2 w-2 rounded-full bg-jade animate-pulse" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
-                Live Operations Pulse · Royal Edition
+                Live Operations Pulse · Personal Edition
               </span>
             </div>
             <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl tracking-tight">
@@ -207,7 +207,7 @@ export default function DashboardPage() {
                     <motion.span
                       layoutId="dashRangePill"
                       transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#6B21A8] to-[#881337] shadow-jade-glow"
+                      className="absolute inset-0 z-0 rounded-lg bg-brand-gradient shadow-jade-glow"
                     />
                   )}
                   <span className="relative z-10">{d}D</span>
@@ -253,7 +253,10 @@ export default function DashboardPage() {
       {/* Top 4 Animated KPI Spotlight Cards */}
       <StaggerContainer className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(183, 132, 247, 0.16)" className="p-5">
+          <SpotlightCard
+            glowColor={theme === "dark" ? "rgba(183, 132, 247, 0.16)" : "rgba(56, 189, 248, 0.25)"}
+            className="p-5 bg-gradient-to-br from-[#E0F2FE]/90 via-[#F8FCFF] to-[#EFF6FF] dark:bg-none"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">True Net Profit</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-jade/15 font-mono text-base font-bold text-jade border border-jade/25">
@@ -271,10 +274,13 @@ export default function DashboardPage() {
         </StaggerItem>
 
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(255, 255, 255, 0.12)" className="p-5">
+          <SpotlightCard
+            glowColor={theme === "dark" ? "rgba(255, 255, 255, 0.12)" : "rgba(59, 130, 246, 0.22)"}
+            className="p-5 bg-gradient-to-br from-[#DBEAFE]/90 via-[#F8FCFF] to-[#E0F2FE]/80 dark:bg-none"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">Gross Revenue</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-ink border border-white/15">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-jade/12 text-jade border border-jade/25">
                 <TrendingUp className="h-4 w-4" />
               </div>
             </div>
@@ -289,7 +295,10 @@ export default function DashboardPage() {
         </StaggerItem>
 
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(183, 132, 247, 0.14)" className="p-5">
+          <SpotlightCard
+            glowColor={theme === "dark" ? "rgba(183, 132, 247, 0.14)" : "rgba(6, 182, 212, 0.22)"}
+            className="p-5 bg-gradient-to-br from-[#CFFAFE]/80 via-[#F8FDFF] to-[#E0F2FE]/85 dark:bg-none"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">Active Fulfillment</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-jade/15 text-jade border border-jade/25">
@@ -311,7 +320,10 @@ export default function DashboardPage() {
         </StaggerItem>
 
         <StaggerItem>
-          <SpotlightCard glowColor="rgba(155, 28, 58, 0.18)" className="p-5">
+          <SpotlightCard
+            glowColor={theme === "dark" ? "rgba(155, 28, 58, 0.18)" : "rgba(99, 102, 241, 0.22)"}
+            className="p-5 bg-gradient-to-br from-[#E0E7FF]/80 via-[#F8FAFF] to-[#DBEAFE]/90 dark:bg-none"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">Delivery & COD Shield</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-coral/20 text-coral-400 border border-coral/30">
@@ -356,23 +368,27 @@ export default function DashboardPage() {
               <AreaChart data={data.chartSeries} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#7C3AED" stopOpacity={0.34} />
-                    <stop offset="100%" stopColor="#7C3AED" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor={theme === "dark" ? "#B784F7" : "#0284C7"} stopOpacity={0.34} />
+                    <stop offset="100%" stopColor={theme === "dark" ? "#B784F7" : "#0284C7"} stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="profGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#9F1239" stopOpacity={0.32} />
-                    <stop offset="100%" stopColor="#9F1239" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor={theme === "dark" ? "#D1496B" : "#2563EB"} stopOpacity={0.3} />
+                    <stop offset="100%" stopColor={theme === "dark" ? "#D1496B" : "#2563EB"} stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" vertical={false} />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke={theme === "dark" ? "rgba(183,132,247,0.12)" : "rgba(14,165,233,0.16)"}
+                  vertical={false}
+                />
                 <XAxis
                   dataKey="label"
-                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#655879", fontSize: 11 }}
+                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#3D587A", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#655879", fontSize: 11 }}
+                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#3D587A", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v) => `${sym}${v}`}
@@ -384,11 +400,11 @@ export default function DashboardPage() {
                     border:
                       theme === "dark"
                         ? "1px solid rgba(183, 132, 247, 0.3)"
-                        : "1px solid rgba(124, 58, 237, 0.22)",
+                        : "1px solid rgba(14, 165, 233, 0.28)",
                     borderRadius: "14px",
                     fontSize: "12px",
-                    color: theme === "dark" ? "#FCFAFF" : "#181124",
-                    boxShadow: "0 12px 30px -10px rgba(76, 29, 149, 0.2)",
+                    color: theme === "dark" ? "#FCFAFF" : "#0C1B33",
+                    boxShadow: "0 12px 30px -10px rgba(14, 116, 200, 0.2)",
                   }}
                   formatter={(value: number, name: string) => [
                     `${sym}${value}`,
@@ -398,14 +414,14 @@ export default function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#7C3AED"
+                  stroke={theme === "dark" ? "#B784F7" : "#0284C7"}
                   strokeWidth={2.5}
                   fill="url(#revGrad)"
                 />
                 <Area
                   type="monotone"
                   dataKey="profit"
-                  stroke="#9F1239"
+                  stroke={theme === "dark" ? "#D1496B" : "#2563EB"}
                   strokeWidth={2.5}
                   fill="url(#profGrad)"
                 />

@@ -138,7 +138,7 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-5 text-center text-xs text-muted">
-            New brand on Nuvio OS?{" "}
+            New to Mahmudul Hasan Pulok OS?{" "}
             <Link href="/signup" className="font-semibold text-jade hover:underline">
               Create your store free
             </Link>

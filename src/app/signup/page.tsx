@@ -30,7 +30,7 @@ export default function SignupPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Registration failed");
-      toast.success(`Store "${data.workspace.name}" created! Welcome to Nuvio OS.`);
+      toast.success(`Store "${data.workspace.name}" created! Welcome to Mahmudul Hasan Pulok OS.`);
       router.push("/dashboard");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not create store");

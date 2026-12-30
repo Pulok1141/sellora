@@ -100,7 +100,7 @@ export default function InvoicePage() {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
               mode === "invoice"
-                ? "bg-gradient-to-r from-[#6D28D9] to-[#881337] text-white"
+                ? "bg-brand-gradient text-white"
                 : "border border-white/15 text-ink hover:border-jade/50"
             )}
           >
@@ -111,7 +111,7 @@ export default function InvoicePage() {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
               mode === "label"
-                ? "bg-gradient-to-r from-[#881337] to-[#6D28D9] text-white"
+                ? "bg-brand-gradient text-white"
                 : "border border-white/15 text-ink hover:border-jade/50"
             )}
           >
@@ -259,7 +259,7 @@ export default function InvoicePage() {
 
           <div className="mt-10 flex items-center justify-between border-t border-slate-100 pt-5 text-[11px] text-slate-500">
             <p className="max-w-md">{order.workspace.invoiceFooter}</p>
-            <span className="font-mono text-[10px] text-slate-400">Powered by Nuvio OS</span>
+            <span className="font-mono text-[10px] text-slate-400">Powered by Mahmudul Hasan Pulok OS</span>
           </div>
         </div>
       ) : (

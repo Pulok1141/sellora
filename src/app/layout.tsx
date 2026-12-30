@@ -6,13 +6,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#F7F5FA",
+  themeColor: "#EEF6FF",
 };
 
 export const metadata: Metadata = {
-  title: "Nuvio OS — Mahmudul Hasan Pulok AI Commerce Platform",
+  title: "Mahmudul Hasan Pulok — AI Commerce OS",
   description:
-    "Turn chaotic WhatsApp, Instagram, Messenger & TikTok DMs into structured orders, synced inventory, branded invoices, live parcel tracking, and real net profit.",
+    "Personal AI Social-Commerce Operating System by Mahmudul Hasan Pulok — turn WhatsApp, Instagram, Messenger & TikTok DMs into structured orders, synced inventory, branded invoices, live parcel tracking, and real net profit.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/images/app-icon.jpg",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
-    title: "Nuvio OS",
+    statusBarStyle: "default",
+    title: "Mahmudul Hasan Pulok",
   },
 };
 
@@ -40,7 +40,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen antialiased selection:bg-jade/30 selection:text-jade">
+      <body className="min-h-screen antialiased selection:bg-jade/25 selection:text-ink">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -125,7 +125,7 @@ export default function AnalyticsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `nuvio-profit-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `mahmudul-hasan-pulok-profit-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("CSV financial report exported!");
@@ -234,9 +234,23 @@ export default function AnalyticsPage() {
           <div className="h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={expenseChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="category" tick={{ fill: "#8AA0B0", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: "#8AA0B0", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${sym}${v}`} />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke={theme === "dark" ? "rgba(183,132,247,0.12)" : "rgba(14,165,233,0.16)"}
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="category"
+                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#3D587A", fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#3D587A", fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  tickFormatter={(v) => `${sym}${v}`}
+                />
                 <Tooltip
                   contentStyle={{
                     backgroundColor:
@@ -244,13 +258,13 @@ export default function AnalyticsPage() {
                     border:
                       theme === "dark"
                         ? "1px solid rgba(183, 132, 247, 0.35)"
-                        : "1px solid rgba(159, 18, 57, 0.25)",
+                        : "1px solid rgba(14, 165, 233, 0.3)",
                     borderRadius: "12px",
                     fontSize: "12px",
-                    color: theme === "dark" ? "#FCFAFF" : "#181124",
+                    color: theme === "dark" ? "#FCFAFF" : "#0C1B33",
                   }}
                 />
-                <Bar dataKey="amount" fill="#9B1C3A" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="amount" fill={theme === "dark" ? "#9B1C3A" : "#0284C7"} radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

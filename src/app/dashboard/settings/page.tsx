@@ -174,7 +174,7 @@ export default function SettingsPage() {
     toast.success(
       geminiKey.trim()
         ? "Gemini 2.5 Flash live key connected! All AI workflows upgraded."
-        : "Cleared key — using built-in Nuvio Neural Core engine."
+        : "Cleared key — using built-in Pulok Neural Core engine."
     );
   };
 
@@ -391,14 +391,14 @@ export default function SettingsPage() {
           <SpotlightCard hoverLift={false} className="p-6 space-y-3.5 border-orchid/30">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-bold text-ink flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-orchid" /> Nuvio Neural AI Engine
+                <KeyRound className="h-4 w-4 text-orchid" /> Pulok Neural AI Engine
               </h2>
               <span className="rounded-full bg-jade/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-jade">
                 {geminiKey ? "Gemini 2.5 + Core" : "Core Active"}
               </span>
             </div>
             <p className="text-xs text-muted leading-relaxed">
-              Nuvio Neural Core works 100% out of the box with live database reasoning. Optionally paste a Google Gemini API key below to turbocharge creative copy & multilingual extraction with Gemini 2.5 Flash.
+              Pulok Neural Core works 100% out of the box with live database reasoning. Optionally paste a Google Gemini API key below to turbocharge creative copy & multilingual extraction with Gemini 2.5 Flash.
             </p>
             <input
               type="password"
@@ -485,7 +485,7 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-display text-lg font-bold text-ink">
-                    Upgrade to Nuvio {checkoutPlan.name}
+                    Upgrade to {checkoutPlan.name} Plan
                   </h3>
                   <p className="font-mono text-xs text-jade">
                     {checkoutPlan.price} · {checkoutPlan.limit}

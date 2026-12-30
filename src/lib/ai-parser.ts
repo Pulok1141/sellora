@@ -329,7 +329,7 @@ export async function parseChatOrder(
         priceCents: p.priceCents,
       }));
 
-      const prompt = `You are Nuvio OS's social-commerce order extraction engine.
+      const prompt = `You are Mahmudul Hasan Pulok OS's social-commerce order extraction engine.
 Extract a structured order from this messy customer chat message. Match items to the provided merchant catalog whenever possible.
 
 MERCHANT CATALOG:

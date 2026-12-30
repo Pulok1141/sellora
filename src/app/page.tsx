@@ -63,10 +63,10 @@ const HERO_SAMPLES = [
 const FEATURES = [
   {
     icon: BrainCircuit,
-    title: "Nuvio Neural Core AI (6-in-1)",
+    title: "Pulok Neural Core AI (6-in-1)",
     desc: "Connected live to your database. Audits profit leaks, predicts stockouts, crafts viral copy & DM closers, and executes 1-click store actions.",
     accent: "text-jade",
-    glow: "rgba(20, 241, 201, 0.2)",
+    glow: "rgba(14, 165, 233, 0.2)",
   },
   {
     icon: MessageSquareText,
@@ -127,7 +127,7 @@ const PRICING_TIERS = [
     desc: "For growing Instagram & WhatsApp solo founders.",
     features: [
       "Up to 300 orders / month",
-      "Full Nuvio Neural Core AI Co-Pilot",
+      "Full Pulok Neural Core AI Co-Pilot",
       "Branded watermark-free invoices",
       "Instant Mini-Storefront link",
       "COD Risk Shield alerts",
@@ -330,7 +330,7 @@ export default function LandingPage() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-jade/30 bg-jade/10 px-3.5 py-1.5 text-xs font-semibold text-jade">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Powered by Nuvio Neural Core AI · Built for Social Commerce</span>
+              <span>Powered by Mahmudul Hasan Pulok AI · Built for Social Commerce</span>
             </div>
 
             <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.6rem]">
@@ -527,7 +527,7 @@ export default function LandingPage() {
                     animate={{ opacity: 1 }}
                     className="mt-4 rounded-xl border border-dashed border-white/15 bg-canvas/40 p-4 text-center text-xs text-muted"
                   >
-                    Click <strong className="text-jade">Extract Structured Order</strong> above to watch Nuvio AI parse customer details, catalog SKUs, and payment type live!
+                    Click <strong className="text-jade">Extract Structured Order</strong> above to watch Pulok AI parse customer details, catalog SKUs, and payment type live!
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -560,7 +560,7 @@ export default function LandingPage() {
               <span className="text-gradient-aurora">High-Converting Boutique.</span>
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              Every brand on Nuvio OS receives an instant mobile + desktop storefront with studio imagery, live stock badges, and 15-second Cash on Delivery or Card checkout that feeds straight into your fulfillment pipeline.
+              Every store inside Mahmudul Hasan Pulok OS receives an instant mobile + desktop storefront with studio imagery, live stock badges, and 15-second Cash on Delivery or Card checkout that feeds straight into your fulfillment pipeline.
             </p>
             <div className="overflow-hidden rounded-2xl border border-jade/25 shadow-2xl">
               <img
@@ -734,7 +734,7 @@ export default function LandingPage() {
                   <AnimatedNumber value={extraProfitMonthly} prefix="+৳" suffix="/mo" />
                 </div>
                 <p className="mt-1 text-xs text-muted">
-                  Pays for Nuvio Growth (৳3,990/mo) by{" "}
+                  Pays for Growth (৳3,990/mo) by{" "}
                   <strong className="text-jade">{Math.max(2, Math.round(extraProfitMonthly / 3990))}x</strong> every single month.
                 </p>
               </div>
@@ -768,7 +768,7 @@ export default function LandingPage() {
                   <motion.span
                     layoutId="billingPill"
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-[#6B21A8] to-[#881337]"
+                    className="absolute inset-0 z-0 rounded-full bg-brand-gradient"
                   />
                 )}
                 <span className="relative z-10">
@@ -799,7 +799,7 @@ export default function LandingPage() {
                   <div className="flex items-center justify-between">
                     <h3 className="font-display text-lg font-bold text-ink">{tier.name}</h3>
                     {tier.featured && (
-                      <span className="rounded-full bg-gradient-to-r from-[#6D28D9] to-[#881337] px-2.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                      <span className="rounded-full bg-brand-gradient px-2.5 py-0.5 text-[10px] font-bold uppercase text-white">
                         Most Popular
                       </span>
                     )}
@@ -843,7 +843,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
           <BrandLogo />
           <p className="text-xs text-muted">
-            © {new Date().getFullYear()} Nuvio Commerce OS. Built for high-growth social commerce brands.
+            © {new Date().getFullYear()} Mahmudul Hasan Pulok. Personal AI Social-Commerce OS.
           </p>
           <div className="flex items-center gap-4 text-xs text-muted">
             <Link href="/s/mahmudul-hasan-pulok" className="hover:text-jade">

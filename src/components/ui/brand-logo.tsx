@@ -12,11 +12,12 @@ export function BrandLogo({
 }) {
   return (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] via-[#581C87] to-[#881337] p-[1.5px] shadow-sm">
-        <div className="flex h-full w-full items-center justify-center rounded-[10.5px] bg-[#130B1E]">
+      {/* Static Executive Monogram Crest ("M" + "P" Architectural Seal) */}
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gradient p-[1.5px] shadow-sm">
+        <div className="flex h-full w-full items-center justify-center rounded-[10.5px] bg-[#0B172A] dark:bg-[#130B1E]">
           <svg
-            width="22"
-            height="22"
+            width="23"
+            height="23"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -24,48 +25,55 @@ export function BrandLogo({
           >
             <defs>
               <linearGradient
-                id="nuvioProDiag"
-                x1="5"
-                y1="5"
-                x2="19"
-                y2="19"
+                id="mhpCrestGrad"
+                x1="3"
+                y1="4"
+                x2="21"
+                y2="20"
                 gradientUnits="userSpaceOnUse"
               >
                 <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="55%" stopColor="#D8B4FE" />
-                <stop offset="100%" stopColor="#BE244A" />
+                <stop offset="55%" stopColor="#7DD3FC" />
+                <stop offset="100%" stopColor="#38BDF8" />
               </linearGradient>
             </defs>
-            {/* Left vertical pillar */}
-            <rect x="4.75" y="4.75" width="3.2" height="14.5" rx="1.2" fill="#FFFFFF" />
-            {/* Right vertical pillar */}
-            <rect x="16.05" y="4.75" width="3.2" height="14.5" rx="1.2" fill="#FFFFFF" fillOpacity="0.92" />
-            {/* Precision architectural ribbon diagonal */}
+            {/* Geometric executive M-crest pillars & chevron */}
             <path
-              d="M6.2 6.05L17.8 17.95"
-              stroke="url(#nuvioProDiag)"
-              strokeWidth="3.25"
+              d="M4.2 18.5V6.2L9.4 13.1L14.6 6.2V18.5"
+              stroke="url(#mhpCrestGrad)"
+              strokeWidth="2.45"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
-            {/* Refined geometric top-right crest accent */}
-            <rect x="16.05" y="4.75" width="3.2" height="3.2" rx="1.1" fill="#BE244A" />
+            {/* Refined executive P accent loop */}
+            <path
+              d="M14.6 6.2H18.1C19.6 6.2 20.6 7.2 20.6 8.7C20.6 10.2 19.6 11.2 18.1 11.2H14.6"
+              stroke="#FFFFFF"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Precision crown diamond accent */}
+            <rect x="8.15" y="15.8" width="2.5" height="2.5" rx="0.7" fill="#38BDF8" />
           </svg>
         </div>
       </div>
 
       {!compact && (
-        <div className="flex flex-col leading-none">
+        <div className="flex flex-col leading-none min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="font-display text-lg font-bold tracking-tight text-ink">
-              Nuvio
-            </span>
-            <span className="rounded-md bg-gradient-to-r from-[#6D28D9] to-[#881337] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
-              OS
+            <span className="font-display text-[13px] sm:text-[15px] font-bold tracking-tight text-ink whitespace-nowrap">
+              Mahmudul Hasan Pulok
             </span>
           </div>
-          <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-muted mt-0.5">
-            Commerce AI
-          </span>
+          <div className="mt-0.5 flex items-center gap-1.5">
+            <span className="rounded bg-brand-gradient px-1.5 py-[1px] font-mono text-[8.5px] font-bold uppercase tracking-wider text-white">
+              OS
+            </span>
+            <span className="text-[9.5px] font-semibold tracking-[0.12em] uppercase text-muted whitespace-nowrap">
+              Commerce AI
+            </span>
+          </div>
         </div>
       )}
     </div>

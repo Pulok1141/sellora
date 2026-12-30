@@ -130,7 +130,7 @@ export default function AutomationsPage() {
           WhatsApp & DM Automation Studio
         </h1>
         <p className="text-xs text-muted sm:text-sm">
-          Dynamic message templates with live tracking & mini-storefront variables. Also synced automatically with Nuvio Neural Core AI.
+          Dynamic message templates with live tracking & mini-storefront variables. Also synced automatically with Mahmudul Hasan Pulok AI.
         </p>
       </div>
 

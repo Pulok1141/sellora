@@ -31,7 +31,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("nuvio_theme_mode_v3") as ThemeMode | null;
+    const saved = window.localStorage.getItem("mhp_theme_mode_v4") as ThemeMode | null;
     if (saved === "light" || saved === "dark") {
       setThemeState(saved);
       applyThemeToDom(saved);
@@ -46,7 +46,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const setTheme = (mode: ThemeMode) => {
     setThemeState(mode);
-    window.localStorage.setItem("nuvio_theme_mode_v3", mode);
+    window.localStorage.setItem("mhp_theme_mode_v4", mode);
     applyThemeToDom(mode);
   };
 
@@ -64,13 +64,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
           toastOptions={{
             style: {
               background:
-                theme === "dark" ? "rgba(20, 14, 28, 0.96)" : "rgba(255, 255, 255, 0.98)",
+                theme === "dark" ? "rgba(20, 14, 28, 0.96)" : "rgba(248, 252, 255, 0.98)",
               border:
                 theme === "dark"
                   ? "1px solid rgba(183, 132, 247, 0.32)"
-                  : "1px solid rgba(124, 58, 237, 0.2)",
+                  : "1px solid rgba(14, 165, 233, 0.28)",
               backdropFilter: "blur(16px)",
-              color: theme === "dark" ? "#FCFAFF" : "#181124",
+              color: theme === "dark" ? "#FCFAFF" : "#0C1B33",
             },
           }}
         />

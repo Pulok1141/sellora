@@ -61,7 +61,7 @@ export function CommandPalette({
       keywords: "home overview metrics profit",
     },
     {
-      label: "Nuvio Neural Core AI Studio",
+      label: "Pulok Neural Core AI Studio",
       hint: "6-in-1 Co-Pilot, Auditor, Copy & DM Closer",
       href: "/dashboard/ai-copilot",
       icon: BrainCircuit,

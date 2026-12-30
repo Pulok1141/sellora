@@ -427,7 +427,7 @@ export default function CloudVaultPage() {
 
       {/* Live Connected Database Status Panel — Adaptive Dark & Light */}
       {health && (
-        <SpotlightCard hoverLift={false} className="border-jade/20 bg-gradient-to-r from-[#F4ECFF] via-[#FFFFFF] to-[#FCEEF3] dark:from-[#170E24]/95 dark:via-[#0E0A14]/95 dark:to-[#250A15]/90 p-5">
+        <SpotlightCard hoverLift={false} className="border-jade/25 bg-brand-banner p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -556,7 +556,10 @@ export default function CloudVaultPage() {
                         <div className="min-w-0">
                           <div className="truncate font-bold text-ink">{f.name}</div>
                           <div className="font-mono text-[10px] text-muted">
-                            {formatBytes(f.sizeBytes)} · {f.provider.replace(/_/g, " ")}
+                            {formatBytes(f.sizeBytes)} ·{" "}
+                            {f.provider === "NUVIO_FREE_CLOUD"
+                              ? "FREE CLOUD VAULT"
+                              : f.provider.replace(/_/g, " ")}
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
@@ -735,7 +738,7 @@ export default function CloudVaultPage() {
                 className="w-full rounded-xl border border-white/10 bg-canvas/80 px-3 py-2.5 text-ink"
               >
                 <option value="NUVIO_FREE_CLOUD" className="bg-surface">
-                  Nuvio Built-In Free Cloud Vault (Active — Zero Config)
+                  Built-In Free Cloud Vault (Active — Zero Config)
                 </option>
                 <option value="CLOUDINARY_FREE" className="bg-surface">
                   Cloudinary Free Media Cloud (25 GB/mo Free)

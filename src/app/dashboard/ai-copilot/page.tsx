@@ -26,6 +26,7 @@ import {
   NeuralOrb,
 } from "@/components/ui/motion-primitives";
 import { RichAiText } from "@/components/ui/rich-text";
+import { useTheme } from "@/components/providers";
 import { cn, formatMoney } from "@/lib/format";
 import type { AiExecutableAction, AiMetricChip } from "@/lib/ai-brain";
 
@@ -50,6 +51,7 @@ interface ChatMsg {
 }
 
 export default function AiCopilotPage() {
+  const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState<TabId>("copilot");
   const [executingId, setExecutingId] = useState<string | null>(null);
   const [doneActions, setDoneActions] = useState<Record<string, boolean>>({});
@@ -63,7 +65,7 @@ export default function AiCopilotPage() {
       role: "assistant",
       engine: "nuvio-neural-core",
       content:
-        "Welcome to **Nuvio Neural Core AI** — your autonomous Chief Operating Officer wired directly into your live database.\n\nI can **audit profit leaks**, **forecast inventory stockouts**, **flag risky COD buyers**, **write viral product & campaign copy**, **crush DM objections**, and **execute real database updates in 1 click**.",
+        "Welcome to **Mahmudul Hasan Pulok · Neural AI Core** — your autonomous Chief Operating Officer wired directly into your live database.\n\nI can **audit profit leaks**, **forecast inventory stockouts**, **flag risky COD buyers**, **write viral product & campaign copy**, **crush DM objections**, and **execute real database updates in 1 click**.",
       followUps: [
         "Give me today's CEO briefing",
         "Analyze my true net profit, ad ROAS & biggest leaks",
@@ -371,7 +373,7 @@ export default function AiCopilotPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                Nuvio Neural Core AI
+                Mahmudul Hasan Pulok AI Core
               </h1>
               <span className="rounded-full border border-jade/40 bg-jade/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-jade">
                 Multi-Skill Agent
@@ -402,7 +404,7 @@ export default function AiCopilotPage() {
                 <motion.span
                   layoutId="aiStudioTab"
                   transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                  className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-[#6B21A8] via-[#7E22CE] to-[#881337] shadow-jade-glow"
+                  className="absolute inset-0 z-0 rounded-xl bg-brand-gradient shadow-jade-glow"
                 />
               )}
               <Icon className="relative z-10 h-4 w-4" />
@@ -434,7 +436,7 @@ export default function AiCopilotPage() {
                       className={cn(
                         "max-w-3xl rounded-2xl px-4 py-3 text-sm leading-relaxed",
                         msg.role === "user"
-                          ? "bg-gradient-to-br from-[#6B21A8] to-[#881337] text-white font-semibold rounded-br-sm"
+                          ? "bg-brand-gradient text-white font-semibold rounded-br-sm"
                           : "glass-panel border-white/10 text-ink rounded-bl-sm"
                       )}
                     >
@@ -527,7 +529,7 @@ export default function AiCopilotPage() {
                 <input
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  placeholder="Ask Nuvio AI anything about your store, profit, stock, COD risk, or growth..."
+                  placeholder="Ask Pulok AI anything about your store, profit, stock, COD risk, or growth..."
                   className="flex-1 rounded-xl border border-white/10 bg-canvas/80 px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-jade/50 focus:outline-none"
                 />
                 <MagneticButton type="submit" disabled={chatLoading || !chatInput.trim()}>
@@ -588,8 +590,8 @@ export default function AiCopilotPage() {
                         />
                         <defs>
                           <linearGradient id="healthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#B784F7" />
-                            <stop offset="100%" stopColor="#9B1C3A" />
+                            <stop offset="0%" stopColor={theme === "dark" ? "#B784F7" : "#0EA5E9"} />
+                            <stop offset="100%" stopColor={theme === "dark" ? "#9B1C3A" : "#2563EB"} />
                           </linearGradient>
                         </defs>
                       </svg>

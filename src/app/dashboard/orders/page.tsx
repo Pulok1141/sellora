@@ -277,7 +277,7 @@ export default function OrdersPage() {
                     <motion.span
                       layoutId="orderViewPill"
                       transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                      className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-[#6B21A8] to-[#881337]"
+                      className="absolute inset-0 z-0 rounded-lg bg-brand-gradient"
                     />
                   )}
                   <Icon className="relative z-10 h-3.5 w-3.5" />
@@ -599,7 +599,7 @@ export default function OrdersPage() {
                       className={cn(
                         "rounded-xl border px-3 py-1.5 text-[11px] font-bold transition-all",
                         selected.status === st
-                          ? "border-transparent bg-gradient-to-r from-[#6D28D9] to-[#881337] text-white"
+                          ? "border-transparent bg-brand-gradient text-white"
                           : "border-white/10 bg-canvas/70 text-muted hover:text-ink"
                       )}
                     >

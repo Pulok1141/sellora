@@ -1,13 +1,13 @@
 {
-  "name": "Nuvio OS — Mahmudul Hasan Pulok Commerce AI",
-  "short_name": "Nuvio OS",
-  "description": "AI-powered Social-Commerce Operations Platform for WhatsApp, Instagram, Messenger & TikTok brands.",
+  "name": "Mahmudul Hasan Pulok — AI Commerce OS",
+  "short_name": "Mahmudul Pulok",
+  "description": "Personal AI Social-Commerce Operations Platform built for Mahmudul Hasan Pulok — WhatsApp, Instagram, Messenger & TikTok order automation.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#050A0E",
-  "theme_color": "#14F1C9",
+  "background_color": "#EEF6FF",
+  "theme_color": "#0284C7",
   "categories": ["business", "productivity", "shopping"],
   "icons": [
     {
