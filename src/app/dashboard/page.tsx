@@ -37,6 +37,7 @@ import {
   MagneticButton,
 } from "@/components/ui/motion-primitives";
 import { LiveCommerceTicker } from "@/components/ui/live-ticker";
+import { useTheme } from "@/components/providers";
 import { CHANNEL_CONFIG, STATUS_CONFIG, cn, formatMoney } from "@/lib/format";
 
 interface DashboardData {
@@ -87,6 +88,7 @@ interface DashboardData {
 }
 
 export default function DashboardPage() {
+  const { theme } = useTheme();
   const [range, setRange] = useState<7 | 30 | 90>(30);
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -354,34 +356,39 @@ export default function DashboardPage() {
               <AreaChart data={data.chartSeries} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#B784F7" stopOpacity={0.38} />
-                    <stop offset="100%" stopColor="#B784F7" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor="#7C3AED" stopOpacity={0.34} />
+                    <stop offset="100%" stopColor="#7C3AED" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="profGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#9B1C3A" stopOpacity={0.42} />
-                    <stop offset="100%" stopColor="#9B1C3A" stopOpacity={0.0} />
+                    <stop offset="0%" stopColor="#9F1239" stopOpacity={0.32} />
+                    <stop offset="100%" stopColor="#9F1239" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fill: "#8AA0B0", fontSize: 11 }}
+                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#655879", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: "#8AA0B0", fontSize: 11 }}
+                  tick={{ fill: theme === "dark" ? "#AEA2C0" : "#655879", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v) => `${sym}${v}`}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "rgba(18, 14, 24, 0.96)",
-                    border: "1px solid rgba(183, 132, 247, 0.3)",
+                    backgroundColor:
+                      theme === "dark" ? "rgba(18, 14, 24, 0.96)" : "rgba(255, 255, 255, 0.98)",
+                    border:
+                      theme === "dark"
+                        ? "1px solid rgba(183, 132, 247, 0.3)"
+                        : "1px solid rgba(124, 58, 237, 0.22)",
                     borderRadius: "14px",
                     fontSize: "12px",
-                    color: "#FCFAFF",
+                    color: theme === "dark" ? "#FCFAFF" : "#181124",
+                    boxShadow: "0 12px 30px -10px rgba(76, 29, 149, 0.2)",
                   }}
                   formatter={(value: number, name: string) => [
                     `${sym}${value}`,
@@ -391,14 +398,14 @@ export default function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#B784F7"
+                  stroke="#7C3AED"
                   strokeWidth={2.5}
                   fill="url(#revGrad)"
                 />
                 <Area
                   type="monotone"
                   dataKey="profit"
-                  stroke="#B91C4A"
+                  stroke="#9F1239"
                   strokeWidth={2.5}
                   fill="url(#profGrad)"
                 />

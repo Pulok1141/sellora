@@ -24,6 +24,7 @@ import {
   MagneticButton,
   AnimatedNumber,
 } from "@/components/ui/motion-primitives";
+import { useTheme } from "@/components/providers";
 import { formatMoney } from "@/lib/format";
 
 interface ExpenseRecord {
@@ -36,6 +37,7 @@ interface ExpenseRecord {
 }
 
 export default function AnalyticsPage() {
+  const { theme } = useTheme();
   const [sym, setSym] = useState("৳");
   const [loading, setLoading] = useState(true);
   const [kpis, setKpis] = useState<{
@@ -237,11 +239,15 @@ export default function AnalyticsPage() {
                 <YAxis tick={{ fill: "#8AA0B0", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${sym}${v}`} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "rgba(11, 20, 29, 0.94)",
-                    border: "1px solid rgba(255, 107, 74, 0.35)",
+                    backgroundColor:
+                      theme === "dark" ? "rgba(18, 14, 24, 0.96)" : "rgba(255, 255, 255, 0.98)",
+                    border:
+                      theme === "dark"
+                        ? "1px solid rgba(183, 132, 247, 0.35)"
+                        : "1px solid rgba(159, 18, 57, 0.25)",
                     borderRadius: "12px",
                     fontSize: "12px",
-                    color: "#F0F7F8",
+                    color: theme === "dark" ? "#FCFAFF" : "#181124",
                   }}
                 />
                 <Bar dataKey="amount" fill="#9B1C3A" radius={[8, 8, 0, 0]} />

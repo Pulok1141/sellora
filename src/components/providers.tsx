@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
 
-export type ThemeMode = "dark" | "light";
+export type ThemeMode = "light" | "dark";
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -13,7 +13,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   setTheme: () => {},
   toggleTheme: () => {},
 });
@@ -28,15 +28,15 @@ function applyThemeToDom(mode: ThemeMode) {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("nuvio_theme_mode") as ThemeMode | null;
+    const saved = window.localStorage.getItem("nuvio_theme_mode_v3") as ThemeMode | null;
     if (saved === "light" || saved === "dark") {
       setThemeState(saved);
       applyThemeToDom(saved);
     } else {
-      applyThemeToDom("dark");
+      applyThemeToDom("light");
     }
 
     if ("serviceWorker" in navigator) {
@@ -46,12 +46,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const setTheme = (mode: ThemeMode) => {
     setThemeState(mode);
-    window.localStorage.setItem("nuvio_theme_mode", mode);
+    window.localStorage.setItem("nuvio_theme_mode_v3", mode);
     applyThemeToDom(mode);
   };
 
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    setTheme(theme === "light" ? "dark" : "light");
   };
 
   return (
@@ -64,13 +64,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
           toastOptions={{
             style: {
               background:
-                theme === "dark" ? "rgba(20, 14, 28, 0.96)" : "rgba(255, 255, 255, 0.97)",
+                theme === "dark" ? "rgba(20, 14, 28, 0.96)" : "rgba(255, 255, 255, 0.98)",
               border:
                 theme === "dark"
                   ? "1px solid rgba(183, 132, 247, 0.32)"
-                  : "1px solid rgba(107, 33, 168, 0.22)",
+                  : "1px solid rgba(124, 58, 237, 0.2)",
               backdropFilter: "blur(16px)",
-              color: theme === "dark" ? "#FCFAFF" : "#120C18",
+              color: theme === "dark" ? "#FCFAFF" : "#181124",
             },
           }}
         />
