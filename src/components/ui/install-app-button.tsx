@@ -154,9 +154,9 @@ export function InstallAppButton({
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <img
-                        src="/images/app-icon.jpg"
+                        src="/images/sellora-logo.svg"
                         alt="Sellora App Icon"
-                        className="h-12 w-12 rounded-2xl border border-jade/40 shadow-jade-glow object-cover"
+                        className="h-12 w-12 rounded-2xl shadow-jade-glow object-cover"
                       />
                       <div>
                         <h3 className="font-display text-lg font-bold text-ink">

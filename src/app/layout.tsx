@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Sellora turns chaotic WhatsApp, Instagram, Messenger & TikTok DMs into structured orders, synced inventory, branded invoices, live parcel tracking, and real net profit.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/images/app-icon.jpg",
+    icon: "/images/sellora-logo.svg",
     apple: "/images/app-icon.jpg",
   },
   appleWebApp: {
